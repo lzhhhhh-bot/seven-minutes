@@ -15,17 +15,17 @@ body:has(dialog[open]) #hero:not(.walk) .person{background-position:100% 100%}
 @media(max-width:600px) and (orientation:portrait){#stage{margin-top:4vh}#speech{padding:15px 12px}#spots .hot span{font-size:11px;padding:1px 3px}body.running header strong{letter-spacing:1px;font-size:15px}#diary{overflow-wrap:anywhere}}
 @media(max-height:470px) and (orientation:landscape){#stage{height:calc(100svh - 104px);aspect-ratio:16/9;width:auto;margin:auto}main{width:100%}header,footer{max-width:740px;margin:auto}}
 #people{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.npc,.extra{position:absolute;bottom:11%;transform:translateX(-50%);background:none;border:0;padding:0;width:8.6%;pointer-events:auto;z-index:2}
-.npc i,.extra i{display:block;position:absolute;left:50%;translate:-50% 0;bottom:0;height:100%;aspect-ratio:1;background-size:400% 400%;pointer-events:none;filter:drop-shadow(0 2px 1px #27160852);clip-path:inset(1% 24% .2% 16%);animation:breathe 5s ease-in-out infinite}
-.npc:before,.extra:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:4%;background:#21171480;filter:blur(2px);border-radius:50%}.npc span{position:absolute;top:-15%;left:50%;transform:translateX(-50%);font:13px/1.8 sans-serif;background:#151e1cdd;color:#ffe9aa;white-space:nowrap;opacity:0;padding:0 5px}.npc:focus-visible span,.looking .npc span{opacity:1}
+.npc{position:absolute;bottom:11%;transform:translateX(-50%);background:none;border:0;padding:0;width:8.6%;pointer-events:auto;z-index:2}
+.npc i{display:block;position:absolute;left:50%;translate:-50% 0;bottom:0;height:100%;aspect-ratio:1;background-size:400% 400%;pointer-events:none;filter:drop-shadow(0 2px 1px #27160852);clip-path:inset(1% 24% .2% 16%);animation:breathe 5s ease-in-out infinite}
+.npc:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:4%;background:#21171480;filter:blur(2px);border-radius:50%}.npc span{position:absolute;top:-15%;left:50%;transform:translateX(-50%);font:13px/1.8 sans-serif;background:#151e1cdd;color:#ffe9aa;white-space:nowrap;opacity:0;padding:0 5px}.npc:focus-visible span,.looking .npc span{opacity:1}
 @media(hover:hover){.npc:hover span{opacity:1}}
-.extra{pointer-events:none;bottom:16%;animation:passing 20s infinite linear;z-index:0;filter:brightness(.83) saturate(.8)}.extra i{aspect-ratio:3/4;background-size:400% 300%;clip-path:inset(1% 1% 1% 2%);animation:tread .36s alternate infinite ease-in-out}
-@keyframes breathe{50%{bottom:.45%}}@keyframes tread{to{bottom:1.6%}}@keyframes passing{0%{left:-20%}55%,100%{left:121%}}
+
+@keyframes breathe{50%{bottom:.45%}}
 #hero{z-index:3}#speech{z-index:6}.village{position:relative;overflow:hidden;background:#b39b75}.village i{display:block;position:absolute;width:310%;aspect-ratio:1;top:-9%;left:-105%;background-size:400% 400%}
-#spots .hot{z-index:1}.npc{min-width:27px}#spots .hot span{z-index:5}#spots.look .hot{z-index:4}
+#spots .hot{z-index:1}.npc{min-width:27px}#spots .hot span{z-index:5}#spots.look .hot{z-index:1}
 dialog nav{gap:6px}dialog .stub{padding:14px;margin:12px 0;background:#f9f2de;border-left:4px solid #99542e}dialog #activity{margin:16px 0}#activity label{display:flex;justify-content:space-between;align-items:center;margin:8px 0}#activity input{max-width:44%;background:#fffced;border:1px solid #9e8d71;padding:5px}#tray,#tiles2{display:grid;gap:5px}#tiles2{grid-template-columns:repeat(3,1fr)}#cloth{display:grid;grid-template-columns:repeat(var(--size),1fr);gap:5px}#cloth button{min-height:53px;font:21px KaiTi,serif}#activity button{padding:8px}#activity button.used{background:#934220;color:white;box-shadow:inset 0 0 0 2px #eabb83}#activity .row,#matrix>div{margin:6px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}#activity pre{font:22px/1.4 monospace}.arc{border-top:1px dashed #876b49;padding-top:7px}
 dialog{overscroll-behavior:contain}dialog button{font-size:15px} @media(max-width:500px){.npc span{font-size:11px}#matrix button{font-size:14px}dialog .stub{font-size:15px}}
- .photoFace{background-size:cover}.person{background-image:url(img/shenhe.webp)} .npc i,.village i,.extra i{background-size:100% 100%}.n0 i{background-image:url(img/n0.webp)}.w0 i{background-image:url(img/w0.webp)}.n1 i{background-image:url(img/n1.webp)}.w1 i{background-image:url(img/w1.webp)}.n2 i{background-image:url(img/n2.webp)}.w2 i{background-image:url(img/w2.webp)}.n3 i{background-image:url(img/n3.webp)}.w3 i{background-image:url(img/w3.webp)}.n4 i{background-image:url(img/n4.webp)}.w4 i{background-image:url(img/w4.webp)}.n5 i{background-image:url(img/n5.webp)}.w5 i{background-image:url(img/w5.webp)}.n6 i{background-image:url(img/n6.webp)}.w6 i{background-image:url(img/w6.webp)}.n7 i{background-image:url(img/n7.webp)}.w7 i{background-image:url(img/w7.webp)}.n8 i{background-image:url(img/n8.webp)}.w8 i{background-image:url(img/w8.webp)}.n9 i{background-image:url(img/n9.webp)}.w9 i{background-image:url(img/w9.webp)}.n10 i{background-image:url(img/n10.webp)}.w10 i{background-image:url(img/w10.webp)}.n11 i{background-image:url(img/n11.webp)}.w11 i{background-image:url(img/w11.webp)}.n12 i{background-image:url(img/n12.webp)}.n13 i{background-image:url(img/n13.webp)}.n14 i{background-image:url(img/n14.webp)}.n15 i{background-image:url(img/n15.webp)}#stage[data-room="1"]{background-image:url(img/1.webp)}#stage[data-room="2"]{background-image:url(img/2.webp)}#stage[data-room="3"]{background-image:url(img/3.webp)}#stage[data-room="4"]{background-image:url(img/4.webp)}#stage[data-room="5"]{background-image:url(img/5.webp)}#stage[data-room="6"]{background-image:url(img/6.webp)}#stage[data-room="7"]{background-image:url(img/7.webp)}#stage[data-room="8"]{background-image:url(img/8.webp)}#stage[data-room="9"]{background-image:url(img/9.webp)}#stage[data-room="10"]{background-image:url(img/10.webp)}#stage[data-room="11"]{background-image:url(img/11.webp)}#stage[data-room="12"]{background-image:url(img/12.webp)}#stage[data-room="13"]{background-image:url(img/13.webp)}#stage[data-room="14"]{background-image:url(img/14.webp)}#stage[data-room="15"]{background-image:url(img/15.webp)}.face.f16{background-image:url(img/16.webp)}.face.f17{background-image:url(img/17.webp)}.face.f18{background-image:url(img/18.webp)}.face.f19{background-image:url(img/19.webp)}.face.f20{background-image:url(img/20.webp)}.face.f21{background-image:url(img/21.webp)}.face.f22{background-image:url(img/22.webp)}.face.f23{background-image:url(img/23.webp)}</style><main><header><div><strong>七分钟</strong>　<small id="place">河川客运旧事</small></div><nav><button class="run" onclick="travel()">去处</button><button class="run" onclick="around()">环顾</button><button onclick="audio()" id="sound">声音 · 关</button><button onclick="notes()">随身本</button><button onclick="guide()">玩法</button></nav></header>
+ .photoFace{background-size:cover}.person{background-image:url(img/shenhe.webp)} .npc i,.village i{background-size:100% 100%}.n0 i{background-image:url(img/n0.webp)}.n1 i{background-image:url(img/n1.webp)}.n2 i{background-image:url(img/n2.webp)}.n3 i{background-image:url(img/n3.webp)}.n4 i{background-image:url(img/n4.webp)}.n5 i{background-image:url(img/n5.webp)}.n6 i{background-image:url(img/n6.webp)}.n7 i{background-image:url(img/n7.webp)}.n8 i{background-image:url(img/n8.webp)}.n9 i{background-image:url(img/n9.webp)}.n10 i{background-image:url(img/n10.webp)}.n11 i{background-image:url(img/n11.webp)}.n12 i{background-image:url(img/n12.webp)}.n13 i{background-image:url(img/n13.webp)}.n14 i{background-image:url(img/n14.webp)}.n15 i{background-image:url(img/n15.webp)}#stage[data-room="1"]{background-image:url(img/1.webp)}#stage[data-room="2"]{background-image:url(img/2.webp)}#stage[data-room="3"]{background-image:url(img/3.webp)}#stage[data-room="4"]{background-image:url(img/4.webp)}#stage[data-room="5"]{background-image:url(img/5.webp)}#stage[data-room="6"]{background-image:url(img/6.webp)}#stage[data-room="7"]{background-image:url(img/7.webp)}#stage[data-room="8"]{background-image:url(img/8.webp)}#stage[data-room="9"]{background-image:url(img/9.webp)}#stage[data-room="10"]{background-image:url(img/10.webp)}#stage[data-room="11"]{background-image:url(img/11.webp)}#stage[data-room="12"]{background-image:url(img/12.webp)}#stage[data-room="13"]{background-image:url(img/13.webp)}#stage[data-room="14"]{background-image:url(img/14.webp)}#stage[data-room="15"]{background-image:url(img/15.webp)}.face.f16{background-image:url(img/16.webp)}.face.f17{background-image:url(img/17.webp)}.face.f18{background-image:url(img/18.webp)}.face.f19{background-image:url(img/19.webp)}.face.f20{background-image:url(img/20.webp)}.face.f21{background-image:url(img/21.webp)}.face.f22{background-image:url(img/22.webp)}.face.f23{background-image:url(img/23.webp)}</style><main><header><div><strong>七分钟</strong>　<small id="place">河川客运旧事</small></div><nav><button class="run" onclick="travel()">去处</button><button class="run" onclick="around()">环顾</button><button onclick="audio()" id="sound">声音 · 关</button><button onclick="notes()">随身本</button><button onclick="guide()">玩法</button></nav></header>
 <div id="stage"><div id="light" hidden></div><div id="people"></div><div id="hero" hidden>
 <div class="person"></div></div>
 <div id="spots"></div><div id="cover" style="z-index:1"><small>河川旧事　 /　 一九九九年夏</small><h1>七分钟</h1><p>爸的车晚了七分钟。<br>那天，我一直望着台下的空椅子。</p><nav><button id="start" class="primary" onclick="start()">走进老车站　→</button></nav></div></div>
@@ -67,7 +67,7 @@ layout();phone.addEventListener('change',layout)
 
 const rooms=['县汽车站','修车棚','县中礼堂','六月一日夜','调度室','双喜照相馆','学校门房','家里的厨房']
 const points=[
-[['陈姨',13,44,18,39,'aunt'],['红挎包',63,68,15,19,'bag'],['时刻表',56,32,30,36,'table'],['挂钟',34,28,12,20,'watch'],['后门',89,52,18,53,'travel']],
+[['售票窗口',11,44,14,39,'booth'],['红挎包',63,68,15,19,'bag'],['时刻表',56,32,30,36,'table'],['挂钟',34,28,12,20,'watch'],['后门',89,52,18,53,'travel']],
 [['驾驶室',49,39,24,39,'drive'],['收录机',91,53,13,22,'tape'],['车灯',46,62,16,16,'lights'],['侧窗',17,31,23,32,'side']],
 [['木椅',31,64,14,29,'seat'],['话筒',52,56,12,40,'mic'],['钢琴',81,57,20,39,'keys'],['侧窗',6,34,11,43,'glass']],
 [['驾驶座',89,44,18,28,'dad']],
@@ -76,14 +76,14 @@ const points=[
 [['钥匙板',19,32,17,31,'hook'],['门卫簿',91,55,14,20,'book'],['木箱',24,71,18,21,'chest'],['窗外',51,34,31,38,'yard'],['煤油灯',78,51,10,20,'wick']],
 [['冰箱',12,50,17,47,'fridge'],['饭桌',43,64,24,25,'supper'],['窗台',71,38,20,29,'sill'],['门',94,44,10,57,'door']]]
 const facts={
-draft:'旧展签用了我小时候的墙报。那篇作文，是我怕在同学面前丢脸编出来的。',boat:'马小满说，她留着一张过期的船票。她爸总说她毕业头一回拿钱给他买的东西，怎么舍得扔。',aunt:'陈姨收班。红挎包归她保管，收车章盖的是机器时间。',bag:'沈建平，2147，六一末班。收车章 19:28。铅笔另写「接亲？」',table:'末班表　2174 规定 19:06；2147 规定 19:17，19:05 从末站发。',clock:'调度室的记录：广播报 18:00 时，收车机已跳到 18:04。整晚没调。',log:'2147 实到 19:24，迟到七分钟。调度夹里有双喜照相馆的票。',file:'车档：2147 单横杠、右灯有箍；2174 双横杠、左灯有箍；2417 双横杠、右灯有箍。均按司机左右。',phone:'接班人马小满当晚错过了渡船。纸上的问号是她写的。',wedding:'老两口借车照相，并未包车。合影里是两道横杠，面对车头看，箍在照片右边。',camera:'镜头正对车头，正片没翻印。底片从药膜一面看，字全是反的。',film:'婚车是 2174。站里借给新人摆拍的车，没开出大院。',side:'交接表：出站 48026，入库 48029。西桥修路，车没走桥。',drive:'实走三公里：末站 → 柳巷 → 县中 → 车场。出站到学校五分钟，全程正常十二分钟。',tape:'唐叔的现场录音：19:10 停电，门房老葛叫住一辆车。',book:'门房交班：礼堂钥匙紧挨琴房右边，琴房和医务室隔一钩；医务室靠窗那头。库房在最上排。',yard:'从门房里看，窗在钥匙板右边。钥匙牌每排五枚，缺的那排归教学用。',hook:'借到礼堂钥匙。齿背刻着三颗星，背面胶带写着「也是木箱的」。',chest:'借电簿：19:10 至 19:17。门外客车照明，司机姓沈。起调卡记号：圆为 1，方为 2，星为 3，月为 5。',seat:'节目单：独唱 19:10—19:17。起音「星 月 方 圆」；回声从尾巴往回唱，头尾都唱。',keys:'盖板背面的舞台图：车头两束光落在第 3、7 块地砖；从台上看，门在左边。',glass:'侧门有十格玻璃。地砖号是从观众席左手边开始数的，站上台刚好相反。',mic:'我一直以为他没来。那晚，他坐在灯后面。',watch:'车站钟底下有三道铅笔杠，写着我的身高。',lamp:'旧值班表背面有一张对折的儿童画，画上爸爸坐在第一排。',wick:'老葛那晚把唯一的煤油灯送去了医务室。',lights:'灯上的铁箍刚好卡住灯罩。唐叔记得，都是他自己弯的。',fridge:'冰箱上有一张没寄出去的明信片。接班人马小满后来回过一封信。',sill:'一瓶绿豆，两只长满蒜苗的茶缸。爸还照着我小时候的自然课本种东西。',supper:'我和爸一起把展签改好了。',door:'厨房门背后挂着我的小红伞。',dad:'父亲的证词：他给整班孩子照了七分钟。'}
+draft:'旧展签用了我小时候的墙报。那篇作文，是我怕在同学面前丢脸编出来的。',boat:'马小满说，她留着一张过期的船票。她爸总说她毕业头一回拿钱给他买的东西，怎么舍得扔。',aunt:'陈姨说，长椅上的红挎包里有收车联。机印时间要跟调度室核对。',bag:'沈建平，2147，六一末班。收车章 19:28。铅笔另写「接亲？」',table:'末班表　2174 规定 19:06；2147 规定 19:17，19:05 从末站发。',clock:'调度室的记录：广播报 18:00 时，收车机已跳到 18:04。整晚没调。',log:'2147 实到 19:24，迟到七分钟。调度夹里有双喜照相馆的票。',file:'车档：2147 单横杠、右灯有箍；2174 双横杠、左灯有箍；2417 双横杠、右灯有箍。均按司机左右。',phone:'接班人马小满当晚错过了渡船。纸上的问号是她写的。',wedding:'老两口借车照相，并未包车。合影里是两道横杠，面对车头看，箍在照片右边。',camera:'镜头正对车头，正片没翻印。底片从药膜一面看，字全是反的。',film:'婚车是 2174。站里借给新人摆拍的车，没开出大院。',side:'交接表：出站 48026，入库 48029。西桥修路，车没走桥。',drive:'实走三公里：末站 → 柳巷 → 县中 → 车场。出站到学校五分钟，全程正常十二分钟。',tape:'唐叔的现场录音：19:10 停电，门房老葛叫住一辆车。',book:'门房交班：礼堂钥匙紧挨琴房右边，琴房和医务室隔一钩；医务室靠窗那头。库房在最上排。',yard:'从门房里看，窗在钥匙板右边。钥匙牌每排五枚，缺的那排归教学用。',hook:'借到礼堂钥匙。齿背刻着三颗星，背面胶带写着「也是木箱的」。',chest:'借电簿：19:10 至 19:17。门外客车照明，司机姓沈。起调卡记号：圆为 1，方为 2，星为 3，月为 5。',seat:'节目单：独唱 19:10—19:17。起音「星 月 方 圆」；回声从尾巴往回唱，头尾都唱。',keys:'盖板背面的舞台图：车头两束光落在第 3、7 块地砖；从台上看，门在左边。',glass:'侧门有十格玻璃。地砖号是从观众席左手边开始数的，站上台刚好相反。',mic:'我一直以为他没来。那晚，他坐在灯后面。',watch:'车站钟底下有三道铅笔杠，写着我的身高。',lamp:'旧值班表背面有一张对折的儿童画，画上爸爸坐在第一排。',wick:'老葛那晚把唯一的煤油灯送去了医务室。',lights:'灯上的铁箍刚好卡住灯罩。唐叔记得，都是他自己弯的。',fridge:'冰箱上有一张没寄出去的明信片。接班人马小满后来回过一封信。',sill:'一瓶绿豆，两只长满蒜苗的茶缸。爸还照着我小时候的自然课本种东西。',supper:'我和爸一起把展签改好了。',door:'厨房门背后挂着我的小红伞。',dad:'父亲的证词：他给整班孩子照了七分钟。'}
 let data={}
 try{let state=JSON.parse(localStorage.getItem(key));if(state&&points[state.room]){data=state.data;scene=state.room;choice=state.choice;saved=true;$('start').textContent='继续回访　→'}}catch{available=false}
 function availableRooms(){return [0,4,...(data.log?[1,5]:[]),...(data.tape?[6]:[]),...(data.hook?[2]:[]),...(data.mic?[3]:[]),...(data.dad?[7]:[])]}
 function save(){try{localStorage.setItem(key,JSON.stringify({data,room:scene,choice}))}catch{available=false}}
 function mark(k){data[k]=true;save()}
 function finish(k,lines){say(lines,()=>{mark(k);render()})}
-function start(){started=true;document.body.classList.add('running');$('cover').hidden=true;render();if(!saved)say([[0,'我叫沈禾。老车站要拆了，县里请我把老照片配上字，做一个告别展。'],[0,'校样上写，爸开公车接私活，给人拉了一车喝喜酒的客。',1],[3,'扣二十块是有这回事。小禾，哪天回来吃面？'],[0,'他一碰上不想聊的事，就问我吃不吃面。'],[0,'那年收末班的陈姨还在站里。我想听听她怎么说。']]);else if(data.supper)ending()}
+function start(){started=true;document.body.classList.add('running');$('cover').hidden=true;render();if(!saved)say([[0,'我叫沈禾。老车站要拆了，县里请我把老照片配上字，做一个告别展。'],[0,'校样上写，爸开公车接私活，给人拉了一车喝喜酒的客。',1],[3,'扣二十块是有这回事。小禾，哪天回来吃面？'],[0,'他一碰上不想聊的事，就问我吃不吃面。'],[0,'陈姨还在。她那晚亲手收的车，我得当面问问她。']]);else if(data.supper)ending()}
 function guide(){pop('回访须知','<p>点物件或人物，沈禾会走近查看。拖动跟走，松手停。鼠标悬停、键盘 Tab 或点「环顾」可看环境里有哪些东西。</p><p>A / D 走动，E 查看最近的物件。空格翻对白。「去处」可以换地点。随身本自动抄下看过的记录。</p><p>需要时再点「想一想」。新收集的口述在去处里归档。所有声音都有文字。'+(available?'本版单独存档，旧短篇存档保留。':'浏览器存储不可用。')+'</p><button onclick="restart()">重新来过</button>')}
 function notes(){pop('沈禾的随身本','<button onclick="postBook()">捎个口信 · 可选</button><p>展签校样　「末班车私接酒席」</p>'+Object.keys(data).filter(k=>facts[k]).reverse().map(k=>'<p>· '+facts[k]+'</p>').join('')+'<button onclick="localHint()">想一想</button>')}
 function travel(){return places()}function unusedTravel(){if(!started||dialogue.length)return;pop('河川 · 旧城','<p>雨没停。沿街走，几处地方都能回去。</p><nav>'+availableRooms().map(s=>'<button onclick="go('+s+')" '+(scene===s?'disabled':'')+'>'+rooms[s]+(scene===s?' · 在此':'')+'</button>').join('')+'</nav>')}
@@ -92,7 +92,7 @@ function phase(){return !data.log?'一　铅笔字':!data.film||!data.tape?'二�
 function hint(){
 if(!started)return guide();if(dialogue.length)return
 let list=[
-['aunt','有人记得那晚。','先问售票窗口的人。'],['bag','处分单和后来的批注，会是同一个人写的吗？','看看长椅上的包，票据有两面。'],['table','出发、回场是两个时刻。','那张表还挂在车站墙上。'],['clock','打出来的数字未必就是当时的时间。','去调度室看墙上的校时卡。'],['log','收车章可能把迟到时间拉长了。','交班簿要填写校正后的实到时间，再与同车号的规定回场比较。'],
+['aunt','有人记得那晚。','陈秀兰就站在窗口旁。'],['bag','处分单和后来的批注，会是同一个人写的吗？','看看长椅上的包，票据有两面。'],['table','出发、回场是两个时刻。','那张表还挂在车站墙上。'],['clock','打出来的数字未必就是当时的时间。','去调度室看墙上的校时卡。'],['log','收车章可能把迟到时间拉长了。','交班簿要填写校正后的实到时间，再与同车号的规定回场比较。'],
 ...((scene===1||scene===6)&&!data.tape?[]:[['file','有相同涂装的车。','调度室的铁柜按车队留了改装记录。'],['wedding','合照没拍清车牌，但拍到了别的。','照相馆的相框可以拆背板。'],['camera','照片里的人和你面对面。','看看老相机的取景说明。'],['film','左右是站在谁那边说的？','在看片台用司机视角核对箍和横杠。把底片上的倒字反过来看。']]),
 ['side','车有两次读数。','查修车棚的侧窗。'],['drive','最近的不一定是走过的路。','用表数差约束总路程，别忘了封路。'],['tape','录音带计数器不是钟。','看背面起录时间和中间停录的时长。'],['book','有没有人每天守着这道门？','学校门房的值班簿提到钥匙。'],['yard','在屋里，窗户算哪一头？','在门房观察窗外和钩架的位置。'],['hook','先排除完整的两排。','从医务室数过一个空位找琴房，再找它右边的钥匙。'],['chest','钥匙的背面还提到一件东西。','试试门房的木箱，核对交班时间。'],['seat','我以前怕他找不到座位。','去礼堂翻椅子上的纸。'],['keys','图形是音高，方向是顺序。','用木箱里的起调卡。正向弹四音，再反向弹四音，交界处要重复。'],['glass','图的视角和我站的方向不同。','从礼堂侧窗看场地的编号。'],['mic','我唱歌时看见的是镜像。','站在话筒旁，把地砖换成台上视角。两盏灯互相牵动。'],['dad','我得问他本人。','去六月一日夜的驾驶座。'],['supper','现在可以给展板落笔了。','回家坐下来，把猜测和证实的事分开。']]
 let a=list.find(([k])=>!data[k]);pop('想一想',a?'<p>'+a[1]+'</p><details><summary>再多想一步</summary><p>'+a[2]+'</p></details>':'<p>展签已经写完了。</p>')}
@@ -102,7 +102,11 @@ function render(){step=scene===2?8:scene===1?5:0;stage.dataset.room=scene;cast()
 $('spots').hidden=false;$('spots').className='';$('spots').innerHTML=points[scene].map(([title,a,b,w,h],i)=>'<button aria-label="'+title+'" class="hot" style="left:'+a+'%;top:'+b+'%;width:'+w+'%;height:'+h+'%" onclick="walk('+i+')"><span>'+title+'</span></button>').join('')
 $('goal').textContent=extendedPhase();$('diary').innerHTML='<small>沈禾手记</small><p>'+(facts[Object.keys(data).filter(k=>facts[k]).at(-1)]||'旧展板上的那句话，爸一直没肯解释。')+'</p>';save()}
 function walk(i){if(dialogue.length||box.open||!started)return;stop();let [title,a,b,w,h,k]=points[scene][i];dest=Math.min(94,Math.max(6,a+(a>x?-6:6)));action=()=>inspect(k,title);if(scene===3){let f=action;stop();f()}}
-function nearest(){let d=points[scene].map(a=>Math.abs(a[1]-x));walk(d.indexOf(Math.min(...d)))}
+function nearest(){
+ const person=folks.findIndex(([s,u])=>s===scene&&Math.abs(x-u)<=6)
+ if(person>=0)return meet(person)
+ let d=points[scene].map(a=>Math.abs(a[1]-x));walk(d.indexOf(Math.min(...d)))
+}
 function check(k,t){if(data[k])return true;pop('还缺点什么','<p>'+t+'</p>');return false}
 function read(k,h,t){mark(k);render();pop(h,'<div class="ticket">'+t+'</div>')}
 function submitButton(f,label){return '<button onclick="'+f+'()">'+label+'</button>'}
@@ -110,7 +114,7 @@ function digits(id,len=2){return '<input aria-label="'+id+'" id="'+id+'" inputmo
 function inspect(k,h){if(jobs[k])return runJob(k);
 switch(k){
 case 'travel':return travel()
-case 'aunt':return finish(k,[[1,'禾禾呀！你看你，还跟小时候一样，一进门先看钟。'],[0,'陈姨，爸那年是不是拿车挣过外快？'],[1,'那天确实办喜事。可你问我谁拉的人……我连新郎都没看清楚。'],[1,'我那只红挎包让他们收来展览了。收车联都在里头，机器打的章，我亲手盖的。',1]])
+case 'booth':return pop(h,'<p>玻璃上还贴着一张褪了色的值班条。</p><div class="ticket">六月一日　晚班<br>售票兼收车　陈秀兰</div><p>那只搪瓷缸缺了个口。陈姨总把缺口冲着里头放，怕我来讨水喝时磕着嘴。</p>')
 case 'bag':return pop(h,'<div class="ticket">处分通知　六月一日<br>沈建平　未报备停车，逾时回场<br>扣安全奖二十元。<br>另有铅笔字　「接亲？」</div><button onclick="readBag()">掀起钉在背面的纸</button>')
 case 'table':return read(k,h,'车号　　末站发车　　规定回场<br>2174　　　18:52　　　19:06<br>2147　　　19:05　　　19:17<br>2417　　　19:12　　　19:25<br>联单校时以调度室广播为准。')
 case 'watch':return finish(k,[[0,'爸每年拿月历纸给我量个头，纸贴这儿，撕了还剩三条铅笔杠。'],[1,'他说得站直到头顶够得着钟，才跟他换班。']])
@@ -328,19 +332,43 @@ const folks=[
 [15,23,'梁启文','roll','别喊老师了，听得我条件反射地想站起来。坐，坐嘛。','三年级的座位要调，我拿粉笔画一遍，第二天谁都记得，除了我。','这次作文不给分。你写完拿回去，记得给你爸看。'],
 [9,49,'马长福','seats','票，票在这儿。等会儿，这是买菜的。嗨，你也不是查票的呀。','我姑娘小时候唱戏，非让我坐走道边。她一扭头就看得见。','她说我那晚睡着啦？我闭眼睛是听胡琴。真的，你笑啥。'],
 [2,44,'彭素琴','keys','琴还在，当年凳子倒叫谁抱走了。如今小孩踩着本字典坐上去。','我记得你忘了一句。不要紧，那晚上我也弹错一个音呢。','你爸隔天来借过谱。说他得学会，好知道下回该在哪儿鼓掌。']]
-const walkers=[[0,0],[1,4],[2,8],[3,10],[4,8],[5,15],[6,9],[7,0],[8,11],[9,11],[10,14],[11,5]]
-const keyNames=['看地图的旅客','提箱旅客','扛米工','织毛衣的阿婆','钓鱼人','值日生','吹笛人','撑伞人','跑堂','帮厨','送报人','卖花人']
 function cast(){
 let el=$('people');el.innerHTML=''
 folks.forEach(([s,u,name],i)=>{
 if(scene!==s)return
 let h=[.96,1.03,1.04,.99,1,.98,.93,1.06,.99,1,1,1,1,1.05,.99,.99][i]
 el.insertAdjacentHTML('beforeend','<button class="npc n'+i+'" style="left:'+u+'%;height:'+h*49+'%" onclick="meet('+i+')" aria-label="和'+name+'说话"><i style="background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%;transform:scaleX('+(u>50?-1:1)+')"></i><span>'+name+'</span></button>')})
-walkers.forEach(([i,s])=>{if(s!==scene)return
-el.insertAdjacentHTML('beforeend','<div aria-label="'+keyNames[i]+'" class="extra w'+i+'" style="height:'+(i===5?36:42)+'%;animation-duration:'+(i%4*3+18)+'s;animation-delay:-'+[4,9,12,5,2,7,8,13,3,11,6,10][i]+'s"><i style="background-position:'+i%4*100/3+'% '+Math.floor(i/4)*50+'%"></i></div>')})
 }
 function meet(i){if(dialogue.length||box.open)return;stop();let [,u,name,k,b,c,d]=folks[i];dest=u>50?u-11:u+11;action=()=>{let latest=data.supper||[data.log,data.radio,data.supper,data.opera,data.opera,data.opera,data.bill,data.bill,data.bill,data.radio,data.radio,data.radio,data.essay,data.essay,data.opera,data.mic][i],talk=latest?d:data[k]?c:b
+if(i===0&&!data.aunt)return interviewChen()
 errandsFor(i,talk)}}
+function interviewChen(){
+ const lines=[[1,'禾禾呀！你看你，还跟小时候一样，一进门先看钟。'],
+ [0,'陈姨，六一那晚我爸开车去接过新娘子吗？'],
+ [1,'那天院里倒是有个穿红裙子的。隔着这层毛玻璃，我看谁都像新娘子。']]
+ if(data.bag)lines.push([0,'我翻过那张单子了。「接亲」两个字是你写的？',1],
+ [1,'我只管盖收车章。你看那问号，尾巴绕了个圈。我的字哪有那么秀气。'])
+ else lines.push([1,'我那只红挎包在长椅上。处分单后头钉着收车联，你翻过来看。',1])
+ lines.push([1,'收车机是我按的。那几天老不准，每回交班都得跟调度室那头对一下。'])
+ finish('aunt',lines)
+}
+function askChen(){
+ const topics=[
+ ['问那晚的车','包放哪儿了？','长椅上，红的。你小时候老翻它找糖。那两张单子别扯开，订书钉锈了。'],
+ ['问收车的时间','那机器不准，怎么还用？','修理工等零件呢。我们听广播报整点，抄下机器上的数，交班再算。'],
+ ['问铅笔字','谁还碰过那张单子？','换班的人要在上头签字。那天小满赶船，笔尖都写断了。'],
+ ['聊聊那张照片','陈姨，你隔着玻璃看见的那条裙子，什么颜色？','红的。哎，你别记了，那天你自己也穿红的。我都说了看不清。'],
+ ['聊聊老车站','车站拆了，您想留个什么？','那块毛玻璃。回去一切，能做四个相框。给你们一家留一个。']]
+ const at=data.log?4:data.table?2:data.bag?1:0
+ let choices=[at,3,4].filter((v,i,a)=>a.indexOf(v)===i)
+ if(!data.bag&&!choices.includes(0))choices.push(0)
+ if(data.bag&&!choices.includes(1))choices.push(1)
+ if(data.bag&&!choices.includes(2))choices.push(2)
+ choices.sort((a,b)=>Number(!!data['chen'+a])-Number(!!data['chen'+b]))
+ const selected=choices.slice(0,2)
+ say([[1,data.bag?'单子看过啦？哪儿没看明白？':'怎么，又落下什么了？']],null,
+ [...selected.map(n=>[topics[n][0],()=>finish('chen'+n,[[0,topics[n][1]],[1,topics[n][2]]])]),['回头聊',render]])
+}
 names.push(...folks.map(f=>f[2]))
 function portrait(i){return '<div class="face village n'+i+'"><i style="background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%"></i></div>'}
 function around(){look();$('people').classList.add('looking');setTimeout(()=>$('people').classList.remove('looking'),3200)}
@@ -370,6 +398,7 @@ function postBook(){
 pop('捎个口信 · 可选',errands.map(([t,parts,last],j)=>{let z=errandStep(j);return '<div class="arc"><b>'+t+'</b><p>'+(z===-1?'已办妥。':!data[arcs[j][2]]?'等「'+arcs[j][0]+'」查过再来。':z===0?folks[parts[0][0]][2]+'有件事想托你帮忙。':parts[z-1][6])+'</p></div>'}).join('')+'<button onclick="places()">查看去处</button>')}
 function errandsFor(i,talk){
 let j=errands.findIndex(([,parts],n)=>data[arcs[n][2]]&&parts[errandStep(n)]?.[0]===i)
+if(j<0&&i===0)return askChen()
 if(j<0)return say([[6+i,talk]],()=>{mark('friend'+i);render()})
 let [title,parts]=errands[j],z=errandStep(j),[,q,a,yes,b,no,entry]=parts[z]
 const reply=(n)=>{let valid=z!==3||n===0
