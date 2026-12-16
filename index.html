@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>七分钟 · 河川客运旧事 · 回访篇</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>七分钟 · 河川客运旧事 · 长篇 · 河川来信</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(#23312c,#0e1517 80%);color:#f2e3c6;font:17px/1.65 "Microsoft YaHei",sans-serif;min-height:100svh;display:grid;place-items:center}button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{border:1px solid #aa946168;padding:6px 14px;background:#19231fee;transition:filter .2s}button:hover{filter:brightness(1.28)}button:focus-visible{outline:3px solid #ffc96d}main{width:min(100%,1180px,calc((100svh - 122px)*1.7778));min-width:min(100%,620px)}header,footer,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:10px 0;font-size:14px}header button,footer button{padding:4px 10px}strong,h1,h2,h3,.title,.script{font-family:STKaiti,KaiTi,serif}h1,h2,h3,p{margin:0}strong{font-size:22px;letter-spacing:4px}small{font:13px/1.6 sans-serif;letter-spacing:1px}#stage{width:100%;aspect-ratio:16/9;position:relative;background:url(town.png) 0% 0% / 200% 200%;isolation:isolate;overflow:hidden;box-shadow:0 18px 50px #0006;touch-action:manipulation;cursor:crosshair}#stage:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse,#0000 50%,#100f1566);pointer-events:none}#stage.enter{animation:enter .56s ease-out}@keyframes enter{from{filter:brightness(.1)}}
 #hero{position:absolute;bottom:9%;width:12%;pointer-events:none;transform:translateX(-50%);filter:drop-shadow(1px 2px 2px #23120577)}#hero svg{display:block;width:100%;overflow:visible;transform-origin:50% 100%}#hero g{transform-box:fill-box;transform-origin:50% 8%}#hero.walk .leg{animation:leg .52s ease-in-out infinite alternate}#hero.walk .arm{animation:leg .52s ease-in-out infinite alternate-reverse}#hero.walk .far{animation-delay:-.52s}#hero.walk .body{animation:bob .26s infinite alternate}#hero.left svg{transform:scaleX(-1)}@keyframes leg{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}@keyframes bob{to{transform:translateY(1.8px)}}
@@ -14,13 +14,24 @@ body:has(dialog[open]) #hero:not(.walk) .person{background-position:100% 100%}
 @media(max-width:780px){header{gap:3px}header nav{gap:4px}header button{font-size:13px;padding:6px 5px}#speech{max-height:90%;overflow:auto}#speech p{font-size:15px}#speech nav{gap:4px}#speech button{font-size:13px}}
 @media(max-width:600px) and (orientation:portrait){#stage{margin-top:4vh}#speech{padding:15px 12px}#spots .hot span{font-size:11px;padding:1px 3px}body.running header strong{letter-spacing:1px;font-size:15px}#diary{overflow-wrap:anywhere}}
 @media(max-height:470px) and (orientation:landscape){#stage{height:calc(100svh - 104px);aspect-ratio:16/9;width:auto;margin:auto}main{width:100%}header,footer{max-width:740px;margin:auto}}
-</style><main><header><div><strong>七分钟</strong>　<small id="place">河川客运旧事</small></div><nav><button class="run" onclick="travel()">去处</button><button class="run" onclick="look()">环顾</button><button onclick="audio()" id="sound">声音 · 关</button><button onclick="notes()">随身本</button><button onclick="guide()">玩法</button></nav></header>
-<div id="stage"><div id="light" hidden></div><div id="hero" hidden>
+#people{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.npc,.extra{position:absolute;bottom:11%;transform:translateX(-50%);background:none;border:0;padding:0;width:8.6%;pointer-events:auto;z-index:2}
+.npc i,.extra i{display:block;position:absolute;left:50%;translate:-50% 0;bottom:0;height:100%;aspect-ratio:1;background-size:400% 400%;pointer-events:none;filter:drop-shadow(0 2px 1px #27160852);clip-path:inset(1% 24% .2% 16%);animation:breathe 5s ease-in-out infinite}
+.npc:before,.extra:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:4%;background:#21171480;filter:blur(2px);border-radius:50%}.npc span{position:absolute;top:-15%;left:50%;transform:translateX(-50%);font:13px/1.8 sans-serif;background:#151e1cdd;color:#ffe9aa;white-space:nowrap;opacity:0;padding:0 5px}.npc:focus-visible span,.looking .npc span{opacity:1}
+@media(hover:hover){.npc:hover span{opacity:1}}
+.extra{pointer-events:none;bottom:16%;animation:passing 20s infinite linear;z-index:0;filter:brightness(.83) saturate(.8)}.extra i{aspect-ratio:3/4;background-size:400% 300%;clip-path:inset(1% 1% 1% 2%);animation:tread .36s alternate infinite ease-in-out}
+@keyframes breathe{50%{bottom:.45%}}@keyframes tread{to{bottom:1.6%}}@keyframes passing{0%{left:-20%}55%,100%{left:121%}}
+#hero{z-index:3}#speech{z-index:6}.village{position:relative;overflow:hidden;background:#b39b75}.village i{display:block;position:absolute;width:310%;aspect-ratio:1;top:-9%;left:-105%;background-size:400% 400%}
+#spots .hot{z-index:1}.npc{min-width:27px}#spots .hot span{z-index:5}#spots.look .hot{z-index:4}
+dialog nav{gap:6px}dialog .stub{padding:14px;margin:12px 0;background:#f9f2de;border-left:4px solid #99542e}dialog #activity{margin:16px 0}#activity label{display:flex;justify-content:space-between;align-items:center;margin:8px 0}#activity input{max-width:44%;background:#fffced;border:1px solid #9e8d71;padding:5px}#tray,#tiles2{display:grid;gap:5px}#tiles2{grid-template-columns:repeat(3,1fr)}#cloth{display:grid;grid-template-columns:repeat(var(--size),1fr);gap:5px}#cloth button{min-height:53px;font:21px KaiTi,serif}#activity button{padding:8px}#activity button.used{background:#934220;color:white;box-shadow:inset 0 0 0 2px #eabb83}#activity .row,#matrix>div{margin:6px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}#activity pre{font:22px/1.4 monospace}.arc{border-top:1px dashed #876b49;padding-top:7px}
+dialog{overscroll-behavior:contain}dialog button{font-size:15px} @media(max-width:500px){.npc span{font-size:11px}#matrix button{font-size:14px}dialog .stub{font-size:15px}}
+#stage.river{background-image:url(river.png)}#stage.campus{background-image:url(campus.png)} .npc i,.village i{background-image:url(townsfolk.png)} .extra i{background-image:url(passers.png)}</style><main><header><div><strong>七分钟</strong>　<small id="place">河川客运旧事</small></div><nav><button class="run" onclick="travel()">去处</button><button class="run" onclick="around()">环顾</button><button onclick="audio()" id="sound">声音 · 关</button><button onclick="notes()">随身本</button><button onclick="guide()">玩法</button></nav></header>
+<div id="stage"><div id="light" hidden></div><div id="people"></div><div id="hero" hidden>
 <div class="person"></div></div>
 <div id="spots"></div><div id="cover" style="z-index:1"><small>河川旧事　 /　 一九九九年夏</small><h1>七分钟</h1><p>爸的车晚了七分钟。<br>那天，我一直望着台下的空椅子。</p><nav><button id="start" class="primary" onclick="start()">走进老车站　→</button></nav></div></div>
 <div id="speech" hidden onclick="advance()"></div>
-<footer><button id="goal" onclick="travel()">点击场景行走　·　耳机可选</button><button onclick="hint()">想一想</button></footer><section id="diary"></section></main><dialog id="box"></dialog>
-<script>const $=id=>document.getElementById(id),stage=$('stage'),hero=$('hero'),speech=$('speech'),box=$('box'),key='hechuan-seven-v2'
+<footer><button id="goal" onclick="travel()">点击场景行走　·　耳机可选</button><button onclick="localHint()">想一想</button></footer><section id="diary"></section></main><dialog id="box"></dialog>
+<script>const $=id=>document.getElementById(id),stage=$('stage'),hero=$('hero'),speech=$('speech'),box=$('box'),key='hechuan-seven-long-v1'
 
 let step=0,choice='',started=false,x=34,dest=x,action=null,dir=0,drag=null,dialogue=[],done=null,branch=null,scene=0,saved=false,available=true
 const names=['沈禾','陈姨','唐师傅','爸爸','那年夏天','沈禾 · 十岁']
@@ -34,7 +45,7 @@ function pop(title,html){stop();box.innerHTML='<div class="row"><h2>'+title+'</h
 function error(t){$('error').textContent=t;$('error').scrollIntoView({block:'nearest'})}
 function restart(){if(!confirm('从老车站重新开始吗？'))return;try{localStorage.removeItem(key)}catch{}location.reload()}
 function say(lines,end,options){box.close();stop();dialogue=lines.slice();done=end;branch=options;line()}
-function line(){let [a,v,e]=dialogue[0];speech.hidden=false;$('spots').hidden=true;speech.innerHTML=(a<4?'<div class="face '+(e?'act':'calm')+'" style="background-position:'+a%2*100+'% '+Math.floor(a/2)*100+'%"></div>':'')+'<section><b>'+names[a]+'</b><p>'+v+'</p><nav>'+(dialogue.length===1&&branch?branch.map(([t],i)=>'<button onclick="event.stopPropagation();choose('+i+')">'+t+'</button>').join(''):'<button>继续　›</button>')+'</nav></section>'; $('goal').textContent='点对白继续　·　'+names[a]}
+function line(){let [a,v,e]=dialogue[0];speech.hidden=false;$('spots').hidden=true;speech.innerHTML=(a>=6?portrait(a-6):a<4?'<div class="face '+(e?'act':'calm')+'" style="background-position:'+a%2*100+'% '+Math.floor(a/2)*100+'%"></div>':'')+'<section><b>'+names[a]+'</b><p>'+v+'</p><nav>'+(dialogue.length===1&&branch?branch.map(([t],i)=>'<button onclick="event.stopPropagation();choose('+i+')">'+t+'</button>').join(''):'<button>继续　›</button>')+'</nav></section>'; $('goal').textContent='点对白继续　·　'+names[a]}
 function choose(i){let f=branch[i][1];branch=null;dialogue=[];speech.hidden=true;f()}
 function advance(){if(!dialogue.length||box.open||branch&&dialogue.length===1)return;dialogue.shift();if(dialogue.length)return line();speech.hidden=true;$('spots').hidden=false;let fn=done;done=null;fn?fn():render()}
 let prev=performance.now()
@@ -73,10 +84,10 @@ function save(){try{localStorage.setItem(key,JSON.stringify({data,room:scene,cho
 function mark(k){data[k]=true;save()}
 function finish(k,lines){say(lines,()=>{mark(k);render()})}
 function start(){started=true;document.body.classList.add('running');$('cover').hidden=true;render();if(!saved)say([[0,'我叫沈禾。老车站要拆了，县里请我把老照片配上字，做一个告别展。'],[0,'校样上写，爸开公车接私活，给人拉了一车喝喜酒的客。',1],[3,'扣二十块是有这回事。小禾，哪天回来吃面？'],[0,'他一碰上不想聊的事，就问我吃不吃面。'],[0,'那年收末班的陈姨还在站里。我想听听她怎么说。']]);else if(data.supper)ending()}
-function guide(){pop('回访须知','<p>点物件或人物，沈禾会走近查看。拖动跟走，松手停。鼠标悬停、键盘 Tab 或点「环顾」可看环境里有哪些东西。</p><p>A / D 走动，E 查看最近的物件。空格翻对白。「去处」可以换地点。随身本自动抄下看过的记录。</p><p>需要时再点「想一想」。所有声音都有文字。'+(available?'本版单独存档，旧短篇存档保留。':'浏览器存储不可用。')+'</p><button onclick="restart()">重新来过</button>')}
-function notes(){pop('沈禾的随身本','<p>展签校样　「末班车私接酒席」</p>'+Object.keys(data).filter(k=>facts[k]).reverse().map(k=>'<p>· '+facts[k]+'</p>').join('')+'<button onclick="hint()">想一想</button>')}
-function travel(){if(!started||dialogue.length)return;pop('河川 · 旧城','<p>雨没停。沿街走，几处地方都能回去。</p><nav>'+availableRooms().map(s=>'<button onclick="go('+s+')" '+(scene===s?'disabled':'')+'>'+rooms[s]+(scene===s?' · 在此':'')+'</button>').join('')+'</nav>')}
-function go(s){box.close();if(!availableRooms().includes(s))return;stop();scene=s;x=dest=[35,72,15,23,34,34,40,66][s];stage.classList.remove('enter');void stage.offsetWidth;stage.classList.add('enter');render()}
+function guide(){pop('回访须知','<p>点物件或人物，沈禾会走近查看。拖动跟走，松手停。鼠标悬停、键盘 Tab 或点「环顾」可看环境里有哪些东西。</p><p>A / D 走动，E 查看最近的物件。空格翻对白。「去处」可以换地点。随身本自动抄下看过的记录。</p><p>需要时再点「想一想」。新收集的口述在去处里归档。所有声音都有文字。'+(available?'本版单独存档，旧短篇存档保留。':'浏览器存储不可用。')+'</p><button onclick="restart()">重新来过</button>')}
+function notes(){pop('沈禾的随身本','<button onclick="postBook()">捎个口信 · 可选</button><p>展签校样　「末班车私接酒席」</p>'+Object.keys(data).filter(k=>facts[k]).reverse().map(k=>'<p>· '+facts[k]+'</p>').join('')+'<button onclick="localHint()">想一想</button>')}
+function travel(){return places()}function unusedTravel(){if(!started||dialogue.length)return;pop('河川 · 旧城','<p>雨没停。沿街走，几处地方都能回去。</p><nav>'+availableRooms().map(s=>'<button onclick="go('+s+')" '+(scene===s?'disabled':'')+'>'+rooms[s]+(scene===s?' · 在此':'')+'</button>').join('')+'</nav>')}
+function go(s){box.close();if(!locations().includes(s))return;stop();scene=s;x=dest=[35,80,15,23,34,57,40,76,52,18,24,30,53,41,34,40][s];stage.classList.remove('enter');void stage.offsetWidth;stage.classList.add('enter');render()}
 function phase(){return !data.log?'一　铅笔字':!data.film||!data.tape?'二　两辆车':!data.mic?'三　停电那晚':!data.dad?'四　灯后的人':'五　回家吃面'}
 function hint(){
 if(!started)return guide();if(dialogue.length)return
@@ -87,16 +98,16 @@ let list=[
 let a=list.find(([k])=>!data[k]);pop('想一想',a?'<p>'+a[1]+'</p><details><summary>再多想一步</summary><p>'+a[2]+'</p></details>':'<p>展签已经写完了。</p>')}
 let glance
 function look(){if(!started||dialogue.length)return;clearTimeout(glance);$('spots').classList.add('look');glance=setTimeout(()=>$('spots').classList.remove('look'),3200)}
-function render(){step=scene===2?8:scene===1?5:0;let s=scene%4;stage.classList.toggle('other',scene>=4);stage.style.backgroundPosition=s%2*100+'% '+Math.floor(s/2)*100+'%';$('place').textContent=rooms[scene];hero.hidden=scene===3;hero.style.bottom=scene===2?'10%':'9%';$('light').hidden=true
+function render(){step=scene===2?8:scene===1?5:0;let s=scene%4;stage.classList.toggle('other',scene>=4&&scene<8);stage.classList.toggle('river',scene>=8&&scene<12);stage.classList.toggle('campus',scene>=12);cast();stage.style.backgroundPosition=s%2*100+'% '+Math.floor(s/2)*100+'%';$('place').textContent=rooms[scene];hero.hidden=scene===3;hero.style.bottom=scene===2?'10%':'9%';$('light').hidden=true
 $('spots').hidden=false;$('spots').className='';$('spots').innerHTML=points[scene].map(([title,a,b,w,h],i)=>'<button aria-label="'+title+'" class="hot" style="left:'+a+'%;top:'+b+'%;width:'+w+'%;height:'+h+'%" onclick="walk('+i+')"><span>'+title+'</span></button>').join('')
-$('goal').textContent=phase()+'　·　'+rooms[scene];$('diary').innerHTML='<small>沈禾手记</small><p>'+(facts[Object.keys(data).at(-1)]||'旧展板上的那句话，爸一直没肯解释。')+'</p>';save()}
+$('goal').textContent=extendedPhase();$('diary').innerHTML='<small>沈禾手记</small><p>'+(facts[Object.keys(data).filter(k=>facts[k]).at(-1)]||'旧展板上的那句话，爸一直没肯解释。')+'</p>';save()}
 function walk(i){if(dialogue.length||box.open||!started)return;stop();let [title,a,b,w,h,k]=points[scene][i];dest=Math.min(94,Math.max(6,a+(a>x?-6:6)));action=()=>inspect(k,title);if(scene===3){let f=action;stop();f()}}
 function nearest(){let d=points[scene].map(a=>Math.abs(a[1]-x));walk(d.indexOf(Math.min(...d)))}
 function check(k,t){if(data[k])return true;pop('还缺点什么','<p>'+t+'</p>');return false}
 function read(k,h,t){mark(k);render();pop(h,'<div class="ticket">'+t+'</div>')}
 function submitButton(f,label){return '<button onclick="'+f+'()">'+label+'</button>'}
 function digits(id,len=2){return '<input aria-label="'+id+'" id="'+id+'" inputmode="numeric" maxlength="'+len+'" autocomplete="off" style="width:'+(len*1.6+1)+'em">'}
-function inspect(k,h){
+function inspect(k,h){if(jobs[k])return runJob(k);
 switch(k){
 case 'travel':return travel()
 case 'aunt':return finish(k,[[1,'禾禾呀！你看你，还跟小时候一样，一进门先看钟。'],[0,'陈姨，爸那年是不是拿车挣过外快？'],[1,'那天确实办喜事。可你问我谁拉的人……我连新郎都没看清楚。'],[1,'我那只红挎包让他们收来展览了。收车联都在里头，机器打的章，我亲手盖的。',1]])
@@ -128,7 +139,7 @@ case 'dad':return dad()
 case 'fridge':return finish(k,[[0,'冰箱门上压着一张明信片。寄给马小满的，没贴邮票。'],[3,'我写了道歉信。走到邮局觉得多余，拐弯到她家，当面赔了个不是。'],[3,'后来她调去了渡口，把头一天打出来的两张船票给了我。你看，背面。'],[4,'「老沈，下回别叫小禾等。轮到你们父女俩坐我的船。」'],[3,'小满以前每回逢年过节都给我打个电话。最近换了手机，偏把她号码弄丢了。']])
 case 'sill':return finish(k,[[0,'爸，怎么还拿茶缸种蒜？'],[3,'自然课老师说要记多少天来着？'],[0,'七天。'],[3,'哦。那我记多了。',1]])
 case 'door':return read(k,h,'一把红伞，伞骨缠着胶布。手柄内侧是我小时候刻的「沈」字，水旁刻在了右边。')
-case 'supper':return data.supper?ending():exhibit()
+case 'supper':return data.supper?ending():destination()
 }}
 function callBack(){
 say([[4,'电话一接通，先听见锅铲响。'],[4,'「禾禾？等会儿，手上全是面粉。老马！把火关小点！」'],[0,'马姨，小时候爸带我坐船，票背面还有字。那是你写的吧？'],[4,'「你爸还留着呐？我家也有一张，我爸拿塑料皮包起来的，夹在户口簿里。」']],null,[['问问那晚的船',()=>finish('boat',[[4,'「那天我领头一个月工资，说好带我爸坐船去看戏。来回票都买了。他站在码头上等我。」'],[4,'「船开走了，他说，算了嘛。其实我到的时候，他还在跟人家讲，能不能把戏票换成明天的。」'],[0,'后来去成没有？'],[4,'「去啦。第二天你爸来替我顶班。唱的啥记不得了，反正我爸在台底下睡了半场。」'],[4,'「他一直留着那张废票。他说，姑娘挣钱，头一回给他买东西，丢了做啥。」']])],['问问那句铅笔字',()=>say([[4,'「问号是我写的。你要登报，照直写。别光说人家误会你爸，显得我躲在后头。」'],[0,'我写我自己的那一份。你那句问号，我给你留着。']])]])
@@ -191,7 +202,180 @@ if(!data.draft)return say([[3,'家里那只五斗柜清出来的，你自己的�
 pop('展签校对 · 留哪些话','<p>主任把初稿发了过来。划掉不能当成事实的句子，别把已经证实的也删掉。</p><div id="edit">'+['司机未按规定时间回场。','借车摆拍的新人乘车离开。','沈建平停车为礼堂照明。','车队取消了当年的处罚。','旧展签引用过一份儿童习作。'].map(v=>'<button onclick="this.classList.toggle(\'cut\')">'+v+'</button>').join('')+'</div><p></p>'+submitButton('proof','交给排版师傅'))}
 function proof(){if([...box.querySelectorAll('#edit button')].map(b=>+b.classList.contains('cut')).join('')!=='01010')return error('稿子里仍有未经证实的说法，或者你删掉了一件确有其事的事。')
 mark('supper');render();ending()}
-function ending(){tune();pop('河川客运站 · 展签 07','<div class="ticket">1999 年 6 月 1 日　2147 号车<br>县中礼堂停电。沈建平停车照明七分钟，未报备，回场迟到。<br>旧展签所引儿童习作不作史料。<br><b>更正人　沈禾 · 当年那篇作文的作者</b><br>受访人　沈建平</div><p>'+(choice===1?'爸在椅背上轻轻敲了三下。我说，门没锁。':'第二段我还是唱错了。台下有人轻轻吹了四声口哨。')+'</p><p>'+(data.boat?'马姨带她爸来的。这回，第一排坐着两个打瞌睡的老头。':data.lamp?'展览开幕那天，我把那张蜡笔画塞进爸爸的口袋。他指着第一排，说，你把我的鼻子画小了。':'展览开幕，爸来得最早。他给我多占了一把椅子。')+'</p><button onclick="box.close()">回家吃面</button>')}
+function ending(){tune();pop('河川客运站 · 展签 07','<div class="ticket">1999 年 6 月 1 日　2147 号车<br>县中礼堂停电。沈建平停车照明七分钟，未报备，回场迟到。<br>旧展签所引儿童习作不作史料。<br><b>更正人　沈禾 · 当年那篇作文的作者</b><br>受访人　沈建平</div><p>'+(choice===1?'爸在椅背上轻轻敲了三下。我说，门没锁。':'第二段我还是唱错了。台下有人轻轻吹了四声口哨。')+'</p><p>'+(data.boat?'马姨带她爸来的。这回，第一排坐着两个打瞌睡的老头。':data.lamp?'展览开幕那天，我把那张蜡笔画塞进爸爸的口袋。他指着第一排，说，你把我的鼻子画小了。':'展览开幕，爸来得最早。他给我多占了一把椅子。')+'</p>'+epilogue()+'<button onclick="box.close()">回家吃面</button>')}
 
 function resolve(i){choice=i;let a=i===1?[[3,'我怕一开门，里头那盏小灯也跟着亮。你一看见我，准得跑过来。'],[0,'我那天回家把门反锁了。你也没跟我说。'],[3,'我敲了两下。你在里头说，沈建平，你以后莫答应我了。'],[3,'我站在门口想了好久。前头几次，确实是我答应了又没去。',1],[0,'爸，我那时候想听你敲第三下。']]:[[3,'三，五……后头是啥来着？'],[0,'二，一。你教我记的，卖豆花的梆子。'],[3,'你唱到第二段，把「小河弯弯」唱了两回。'],[0,'你听得这么清楚啊？'],[3,'嗯。车窗没关。左边袖子都湿透了。',1]]
-say([...a,[3,'小禾，罚单就照原样贴。车晚了是事实，小满家在河那边，末班船她没赶上。'],[0,'那句接喜酒的呢？'],[3,'把问号添回去嘛。'],[0,'不用添。我能写清楚你去了哪儿。'],[0,'先回家吧。我想把当年的东西再翻一遍。']],()=>{mark('dad');go(7)})}</script></html>
+say([...a,[3,'小禾，罚单就照原样贴。车晚了是事实，小满家在河那边，末班船她没赶上。'],[0,'那句接喜酒的呢？'],[3,'把问号添回去嘛。'],[0,'不用添。我能写清楚你去了哪儿。'],[0,'先回家吧。我想把当年的东西再翻一遍。']],()=>{mark('dad');go(7)})}
+rooms.push('柳叶渡口','河川戏院','红梅裁缝铺','河东酒楼','校医务室','广播室','县报印刷所','三年二班')
+points.push(
+[['渡票窗口',17,46,22,39,'hole'],['渡船',64,54,31,26,'cargo'],['水牌',93,61,12,35,'tide'],['救生圈',21,67,14,15,'loop']],
+[['脸谱柜',11,40,16,57,'mask'],['堂鼓',31,59,17,36,'beat'],['售票台',86,66,23,31,'seats'],['戏台',57,43,29,39,'opera']],
+[['缝纫机',31,55,18,32,'sew'],['旗袍',57,47,16,50,'dress'],['线柜',76,43,16,44,'spool'],['布样',92,40,12,29,'sample']],
+[['双喜字',17,34,16,34,'red'],['席面',46,57,25,25,'table2'],['算盘',90,49,17,33,'bill'],['双鱼图',46,28,22,21,'carp']],
+[['白铁床',16,64,26,34,'bed'],['暖水壶',66,49,10,21,'bottle'],['档案柜',84,44,17,52,'ward'],['绿罩灯',49,48,17,30,'nurse']],
+[['播音话筒',16,51,14,35,'voice'],['开盘机',49,55,20,31,'splice'],['调音台',75,62,19,18,'fader'],['耳机',91,46,12,21,'radio']],
+[['铅字架',21,34,25,40,'type'],['印刷机',53,44,26,40,'press'],['合订本',86,48,19,34,'issue'],['边柜',21,66,21,20,'byline']],
+[['黑板',32,27,34,28,'chalk'],['点名簿',52,51,22,19,'roll'],['墙报',84,26,22,32,'wall'],['书包',86,56,19,19,'essay']])
+const arcs=[['错过的船','phone','opera','渡口那晚真的没有加班船吗？'],['没坐车的新娘','film','bill','借去拍照的红绸，后来到了谁手里？'],['灯灭以后','chest','radio','录音里，谁第一个叫住了车？'],['被截掉的半句','mic','essay','同一句话，第一次印出来时是什么样？']]
+const jobs={},seenPlaces=new Set()
+function task(k,pre,question,clue,approach,result,make,dialog){jobs[k]={pre:pre?pre.split(' '):[],question,clue,approach,result,make,dialog};facts[k]=result}
+function keysOf(s){return points[s].map(a=>a[4])}
+function chapterOf(k){return Math.floor((points.findIndex(row=>row.some(a=>a[4]===k))-8)/2)}
+function locations(){return [0,4,...(data.log?[1,5]:[]),...(data.tape?[6]:[]),...(data.hook?[2]:[]),...(data.mic?[3]:[]),...(data.dad?[7]:[]),...arcs.flatMap(([,p],i)=>data[p]?[8+i*2,9+i*2]:[])]}
+function places(){if(!started)return guide();if(dialogue.length)return;pop('河川 · 沿街走','<nav>'+locations().map(s=>'<button onclick="go('+s+')" '+(scene===s?'disabled':'')+'>'+rooms[s]+(scene===s?' · 在此':'')+'</button>').join('')+'</nav><p><button onclick=\"postBook()\">捎个口信 · 可选</button></p><p>走访札记</p>'+arcs.map(([name,un,end,q],i)=>'<p class="arc">'+(data[end]?'◆ ':data[un]?'◇ ':'· ')+name+'<br>'+(data[end]?facts[end]:data[un]?q:['调度员的口供','底片的来处','门房的旧箱子','礼堂的灯光'][i])+'</p>').join(''))}
+function localHint(){if(!started)return guide();if(dialogue.length)return;
+if(scene<8){if(scene===7&&data.fridge&&data.phone&&arcs.some(a=>!data[a[2]]))return places();return hint()}
+let base=8+2*Math.floor((scene-8)/2)
+let k=[...keysOf(scene),...keysOf(scene===base?base+1:base)].find(i=>!data[i]&&jobs[i].pre.every(p=>data[p]));if(!k)return places()
+let j=jobs[k];pop('想一想','<p>'+j.clue+'</p><details><summary>再想一步</summary><p>'+rooms[points.findIndex(row=>row.some(a=>a[4]===k))]+' · '+j.approach+'</p></details>')}
+let job,draw,validate,fail,actionList
+function runJob(k){job=k;let j=jobs[k]
+if(data[k])return pop(j.question,'<p>'+j.result+'</p>'+j.dialog.map(a=>'<p>'+names[a[0]]+'　'+a[1]+'</p>').join(''))
+let lack=j.pre.find(x=>!data[x]);if(lack){let site=points.findIndex(row=>row.some(a=>a[4]===lack));return pop(j.question,'<p>'+j.clue+'</p><p class="script">这件事得先到'+rooms[site]+'弄清楚。</p>')}
+actionList=[];draw=null;validate=null;fail='';j.make()
+}
+function solve(){let j=jobs[job];if(!validate()){error(fail);return}
+let k=job;note(523,.4);note(660,.7,.05,.16)
+say(j.dialog.concat([[0,'〔手记〕'+j.result]]),()=>{mark(k);render()})}
+function tool(info,html,checkAnswer,why,label='核对'){
+validate=checkAnswer;fail=why;let j=jobs[job]
+pop(j.question,'<div class="stub">'+info+'</div><div id="activity">'+html+'</div><div class="row"><button onclick="solve()">'+label+'</button><button onclick="runJob(job)">重来</button></div>'+reference(j.pre)+'<details><summary>想一想</summary><p>'+j.approach+'</p></details>')
+if(draw)draw()}
+function controls(items,fn){return items.map((v,i)=>{actionList.push(()=>fn(i));return '<button onclick="actionList['+(actionList.length-1)+']()">'+v+'</button>'}).join('')}
+function arrange(info,labels,sol,err,unordered=false){
+let a=[];draw=()=>{let buttons=$('tray').children;labels.forEach((v,i)=>{buttons[i].classList.toggle('used',a.includes(i));buttons[i].innerText=(a.includes(i)&&!unordered?(a.indexOf(i)+1)+' · ':'')+v});$('answer').textContent=a.map(i=>labels[i].split('｜')[0]).join(unordered?'　':' → ')||'点一下选取，再点一次撤回'}
+tool(info,'<div id="tray">'+controls(labels,i=>{a.includes(i)?a.splice(a.indexOf(i),1):a.push(i);draw()})+'</div><p id="answer"></p>',()=> (unordered?[...a].sort():a).join('')===sol,err,unordered?'留下这些':'按此顺序')}
+function fields(info,labels,results,why){
+tool(info,labels.map((s,i)=>'<label>'+s+' '+digits('n'+i,6)+'</label>').join(''),()=>results.every((v,i)=>$('n'+i).value.trim()!==''&&+$('n'+i).value===v),why)}
+function dials(info,labels,cap,solution,why){
+let v=solution.map(()=>0);draw=()=>v.forEach((n,i)=>$('counter'+i).textContent=n)
+tool(info,labels.map((t,i)=>'<div class="row"><b>'+t+'</b><nav>'+controls(['−'],()=>{v[i]=(v[i]+cap)%(cap+1);draw()})+'<strong id="counter'+i+'"></strong>'+controls(['＋'],()=>{v[i]=(v[i]+1)%(cap+1);draw()})+'</nav></div>').join(''),()=>v.join()==solution.join(),why)}
+function gridPath(info,values,size,len,ok,why){
+let a=[];draw=()=>{Array.from($('cloth').children).forEach((b,i)=>{b.classList.toggle('used',a.includes(i));b.innerText=a.includes(i)?a.indexOf(i)+1:values[i]});$('answer').textContent=a.map(i=>values[i]).join(' → ')}
+tool(info,'<div id="cloth" style="--size:'+size+'">'+controls(values,i=>{if(values[i]==='×')return;let n=a.at(-1);if(n===i)a.pop();else if(!a.includes(i)&&(n==null||Math.abs(i%size-n%size)+Math.abs(Math.floor(i/size)-Math.floor(n/size))===1))a.push(i);else return error('不能斜走或跨格。点最后一格可以退一步。');$('error').innerText='';draw()})+'</div><p id="answer"></p>',()=>a.length===len&&ok(a),why)}
+function trace(s){return s.map(n=>n.toString(16)).join('')}
+function mosaic(info,labels,correct,why){
+let a=labels.map((_,i)=>i),picked=-1
+draw=()=>{Array.from($('tiles2').children).forEach((el,i)=>{el.innerText=labels[a[i]];el.classList.toggle('used',picked===i)})}
+tool(info+'<br>依次点两块交换位置。按从左到右、从上到下读。','<div id="tiles2">'+controls(labels,i=>{if(picked===-1)picked=i;else{[a[i],a[picked]]=[a[picked],a[i]];picked=-1}draw()})+'</div>',()=>a.join('')===correct,why)}
+function switches(info,start,finish,why){
+let bits=start.split('').map(Number)
+draw=()=>Array.from($('cloth').children).forEach((b,i)=>{b.innerText=bits[i]?'亮':'暗';b.classList.toggle('used',bits[i]===1)})
+tool(info+'<br>每次改变本格和上下左右。目标如下，实心为亮。<pre>'+finish.replaceAll('1','● ').replaceAll('0','○ ').match(/.{6}/g).join('\n')+'</pre>','<div id="cloth" style="--size:3">'+controls(bits,i=>{for(let j=0;j<9;j++)if(Math.abs(i%3-j%3)+Math.abs(Math.floor(i/3)-Math.floor(j/3))<=1)bits[j]^=1;draw()})+'</div>',()=>bits.join('')===finish,why)}
+function matrix(info,rows,cols,ans,why){
+let v=rows.map(()=>-1);draw=()=>Array.from($('matrix').children).forEach((row,i)=>Array.from(row.querySelectorAll('button')).forEach((b,j)=>b.classList.toggle('used',v[i]===j)))
+tool(info,'<div id="matrix">'+rows.map((r,i)=>'<div><b>'+r+'</b><nav>'+controls(cols,j=>{v[i]=j;draw()})+'</nav></div>').join('')+'</div>',()=>v.join('')===ans,why)}
+function patch(info,parts,initial,checkIt,why){
+let a=initial.slice();draw=()=>Array.from($('tray').children).forEach((b,i)=>b.innerText=parts[i][a[i]])
+tool(info+'<br>点每行切换读法。','<div id="tray">'+controls(parts,i=>{a[i]=(a[i]+1)%parts[i].length;draw()})+'</div>',()=>checkIt(a),why)}
+task('loop','','救生圈背面','票号和人名都褪了，留下的孔没法褪。','同一排从左往右排。看缺口，不看印字。','船票上孔位从左到右值 1、2、4、8。上排记日，下排记班，右下缺角朝自己。',()=>arrange('退休船工教我复原旧检票钳。每按下一枚，下一枚留下的齿数翻倍。旧票印从左到右正好合十五齿。按钳口从左到右试排。',['四齿','八齿','一齿','二齿','六齿'],'2301','四枚钳头，合十五。不要用多余的备用钳。'),[[4,'船工说：「以前小孩拿票对着太阳看，拿拇指把洞盖上，以为我就看不见了。」'],[0,'我也这么干过。那回爸拎着我下船，补了两张票。']])
+task('hole','loop','一张倒放的票','旧票边角有缺口。','把票转半圈。每排打过孔的值相加。','六月初一，第 6 班。票背盖了「站东上、戏院下，双人往返」。',()=>fields('票是倒拿的。● 是孔。翻到正向后读两排，先日后班。<pre>◢ ○ ● ● ○<br>　 ○ ○ ○ ●</pre>',['六月几日','第几班'],[1,6],'旋转时上下两排也要交换。'),[[4,'「票有两张，一张左下沾着芝麻，一张齐齐整整。她爹买了两个烧饼，一只夹肉一只白的。」'],[0,'小满说她爸喜欢吃白的。说完就笑了，哪有人喜欢吃白的。']])
+task('tide','hole','水牌 · 汛期船班','船开走和停止上客是两个时刻。','每一次延后都会带到后面的航次。第六班前只有五段间隔。','第六班 19:26 离岸，19:23 收跳板。车场步行来要四分钟。',()=>fields('东岸第一班 17:00 离岸。每隔 26 分钟发一班。第三班靠岸前清漂多用 9 分钟，第五班前避让货轮又多等 7 分钟，以后顺延。开船前三分钟收跳板。',['第六班离岸（如 1830）','停止上客（四位）'],[1926,1923],'别把正常间隔和两次额外等候混到一起。'),[[0,'若爸按时回场，她走到这里，离收板还剩两分钟。'],[4,'「她脱了凉鞋跑的。跑到边上才发现手里攥的是两只左脚鞋。一只是她的，另一只是同屋的。」']])
+task('cargo','tide','最后一趟折返','船工说水上还有一盏灯。','南岸的船得由人开回来。渡工一直跟船，同行最多带两位；空船可回。','最后一趟是戏班借的排练船，没载散客。马家那两张票没剪回程孔。',()=>{
+let here=0,bank=[0,0,0,0],log=[],picked=[]
+draw=()=>{Array.from($('tray').children).forEach((el,i)=>{el.disabled=bank[i]!==here;el.classList.toggle('used',picked.includes(i))});$('answer').innerText=(here?'西':'东')+'岸停靠，已走 '+log.length+' 趟。西岸：'+['鼓','鼓师','箱','管箱人'].filter((_,i)=>bank[i]).join('、')}
+tool('复原三趟包船记录。东岸四件人货全送到西岸。每趟至多两件；鼓和鼓师必须同一趟过去，箱子不能先于管箱人到。第一趟要先运鼓。船工可独自返航。','<div id="tray">'+controls(['鼓','鼓师','箱','管箱人'],i=>{picked.includes(i)?picked.splice(picked.indexOf(i),1):picked.push(i);draw()})+'</div><p id="answer"></p>'+controls(['开船'],()=>{if(picked.length>2||log.length===0&&!(picked.includes(0)&&picked.includes(1))||picked.includes(0)!==picked.includes(1))return error('载重或鼓师口供不合。');if(!here&&picked.includes(2)&&!bank[3]&&!picked.includes(3))return error('没人接箱。');if(log.length>=3)return error('只有三趟记录。');here=1-here;for(let i of picked)bank[i]=here;log.push(picked);picked=[];draw()}),()=>bank.every(Boolean)&&log.length===3,'再数数西岸的人和货。')},[[4,'「我跟她说，要不等天黑，借个小划子。她说不划。她爹膝盖弯不得，上小船要人架。」'],[4,'「过了两天有人抱着一面小堂鼓来。说是客运站那边的，问我戏院后门怎么走。」']])
+task('mask','cargo','戏院 · 脸谱柜','那晚到底唱的哪一折？','先排中间，再用两边的搭档定方向。','老马点的返场戏是《小渡口》。开锣的谱子写在鼓皮背面，花代表双击，月代表空一拍。',()=>mosaic('复原六个脸谱的位置。左上是包公，正下方是丑角。红脸在包公右邻，他下面站白脸。花旦在武生正上方。',['白脸','花旦','包公','丑角','武生','红脸'],'251304','每一对角儿都要对上自己的上下行。'),[[4,'守戏院的大姐：「别叫他马师傅，在这儿喊他马老板。他一个人能包下最后一排。」'],[0,'这么阔气？'],[4,'「最后一排漏雨。就他肯坐。」']])
+task('beat','mask','堂鼓 · 请角儿','鼓师记得那个过门。','按两小节一共八拍来。花敲两下，月留一空拍，单点敲一次。','老马的暗号是六声慢鼓，中间两拍留给对岸的汽笛。他和女儿买的是池座。',()=>arrange('鼓边写着「花　月　点／月　点　点　点」。把敲出来的声音记进八格，选出所有有鼓声的拍位。花的两下各占一格。',['一','二','三','四','五','六','七','八'],'013567','整段八拍，两处歇。',true),[[4,'「他闺女跨进后台，先照这谱敲。第三拍一停，老头就在外头答了一嗓子。正好一船汽笛，都以为他真有那么足的气。」']])
+task('seats','beat','戏票 · 靠过道的两张','两张连座都要躲开漏雨的棚顶。','一排八座。走道在最右端。先排除坏座，再看谁能把左腿伸出去。','池座 2 排 7、8。两票日期都是六月二日，不是六月一日。',()=>fields('两排八座，左一右八。前排后四座漏雨，后排前三座堆戏箱。父亲只坐最右，女儿挨着他。两张票合计印号 31，印号从第一排左起连续编。',['排','女儿的印号','父亲的印号'],[2,15,16],'问的是连续票号，第二排不重新编号。'),[[0,'票上的「二」让茶水泡掉了下面一横。揭开两张票，底下那张还在。'],[4,'「第二天她又跑来了。这回换了双布鞋。」']])
+task('opera','seats','加演的那一晚','一个日期错了，谁在替谁当班？','马小满得先下班才来得了。看清两天的日期。','六月二日沈建平替小满值晚班。她爸爸第一次等她，第二次睡着时还把手搭在她胳膊上。',()=>arrange('把戏院收的四张纸按事情先后夹进同一袋。',['甲｜次日 19:40 戏院检票','乙｜首日 19:24 车辆交班','丙｜首日 19:23 收跳板','丁｜次日 18:30 沈代马签收'],'2130','第一天船没有等车。'),[[4,'马小满：「第二天你爸说，赶紧走，不扣你工钱。我还跟他说了句挺混账的话。」'],[0,'什么话？'],[4,'「我说，今晚上不用去接亲啦？」'],[4,'「他说，嗯，今天新娘子写算术呢。我这才晓得你也过六一。」'],[0,'我本子上的「接亲」两个字，第一次听起来像个玩笑。']])
+
+
+task('sample','','布样 · 洗过三遍的红','双喜照相馆说，车上那块红布是从隔壁借来的。','染缸会掉色。对照样头背面没有晒过的部分，找相同组织，不靠辨色。','婚照上不是车队的绸。裁缝铺的布样号是「井」，经线两根一组，纬线三根一组。',()=>arrange('老太太说一块布洗过三遍就认不出红了，但织法不会变。把与样头「竖两横三，循环不变」相符的两块留下。白点是针眼，忽略不计。',['甲｜丨丨·三丨丨三','乙｜丨三丨三丨三','丙｜丨·丨三丨丨·三','丁｜丨丨二丨丨二','戊｜丨丨三丨三'],'02','每两根竖丝必须接三横，不多不少。',true),[[4,'裁缝奶奶用指甲刮了刮相纸。「小姑娘，这是我家的桌布。看这个补丁，前年我拿来包熨斗，烫了个眼。」'],[0,'我还以为这身红是有钱人家特地订的。'],[4,'「订什么订？那两个连个搪瓷脸盆都借我的。」']])
+task('spool','sample','线柜 · 寻一匹布','布条有三种长短，同一匹布下的料能拼回来。','门边的数是每条的长度。两短一长，长条正好是短条的三倍。','井字布共 25 尺，裁成五尺两块、十五尺一块。长的拿去摆酒，短的拴车头。',()=>fields('一匹井字布剩下 2 尺，裁走三块，长条抵三块短条，两短相同。布票 27 尺。写出短条、长条和两短相接后的总长（每块折边各费半尺）。',['短条原长','长条原长','两短合计净长'],[5,15,9],'两块短料都要折边。'),[[4,'「喜酒吃完，她把两条短的送回来了，打了个死结。我拿针挑到天黑。」'],[4,'「长的没回来。新郎用它背了个娃儿，一身泥。」']])
+task('sew','spool','缝纫机 · 补旧针脚','长布边沿有一圈不一样的针脚。','从领口到袖口，花纹顺序重复，最后收针时不再回到花。','针脚走出四朵梅花。最后一个角上是孩子写的名字「小燕」，跟报幕单上的乳名相同。',()=>gridPath('沿上下左右走线，不能重复。领 → 花 → 叶 → 枝，之后花叶枝再走三轮，最后到袖。叉号是破洞。',['领','花','叶','枝','花','枝','叶','花','叶','枝','花','×','袖','枝','叶','×'],4,14,a=>a.map(i=>'领花叶枝花枝叶花叶枝花×袖枝叶×'[i]).join('')==='领花叶枝花叶枝花叶枝花叶枝袖','沿旧针眼穿四回花叶枝，别绕进死角。'),[[4,'「小燕是我外孙女。家里管她叫燕子，学校叫唐燕。」'],[0,'修车棚唐师傅的女儿？'],[4,'「你见过她爸啦？说自己嗓门大，姑娘报幕随他。我家燕子那天怕得一直往厕所跑。」']])
+task('dress','sew','旗袍 · 一件衣裳几个人穿','照片里的新娘不是当天唯一穿这件衣裳的人。','订单按早、午、晚各有一人。用尺寸去对，别认照片上别的花。','上午照相，午后婚宴，晚间旗袍给剧团借了。酒楼账上写的「沈师傅」可能另有其人。',()=>matrix('三次借衣。新娘比花旦早，裁缝比新娘晚，比花旦早。上午领走一小时，午后由裁缝送去改腰，晚间缝了水袖。',['花旦','新娘','裁缝'],['上午','午后','晚间'],'201','谁能在新娘和花旦之间动剪刀？'),[[4,'「婚纱照是上午照的，晚上新娘在不在酒楼，你去问小罗。他那本账，半块豆腐也记。」'],[0,'半块？'],[4,'「另半块就端到我家桌上了。小罗是我男人。」']])
+task('red','dress','囍字 · 透过红纸','酒楼的菜单背面是张席次图。','每个纸条上的两字首尾相接，头是进门的迎，尾是送客的客。','婚宴桌号依次为鱼、莲、福、寿。司机坐在一张背对厨房的椅子上。',()=>arrange('贴反的喜字拆下来，露出五截压花。沿门口到出口接回去。',['莲福','寿客','迎鱼','福寿','鱼莲'],'24031','断口上的字必须能叠成一个字。'),[[4,'罗叔：「我家包席最怕小孩跑进厨房。当天有位师傅把椅子横在门口，背朝里，哪个娃娃冒头，他就拿一把花生打发走。」']])
+task('carp','red','双鱼图 · 哪一桌','老罗记不清脸，却记得那天有两位姓沈的师傅。','厨房靠右，先放坐厨房口的那位。每样职业只能有一桌。','厨房口是寿桌。司机姓何；沈师傅坐莲桌，做木工。另一位沈师傅坐鱼桌，是给新人烫头的。',()=>matrix('从左到右鱼、莲、福、寿。司机紧邻最右的厨房。新郎在司机左边挨着他。木工在理发师和新郎之间。',['鱼','莲','福','寿'],['司机','新郎','木工','理发'],'3210','厨房在整排右边，左右按图看。'),[[4,'「沈木匠给人打的床，床脚没锯齐，拿我店里四张啤酒垫回去垫。再后来人家结婚，也要垫四张，说讨个四平八稳。」'],[0,'爸讨厌花生，那张椅子我一听就不像他。']])
+task('table2','carp','四桌菜 · 找零','同一天开过两张单，账房误夹在一起。','看开席的时间。席上没有酒钱，茶算一壶一份。','四桌正席和两份打包在午后已结清。晚上那张是学校买的饭，没有酒水。',()=>arrange('午席单：四桌各 56 元，另收两份 3 元的盒饭。交 250，找 20。把混进来的晚间单据挑出来：只选那些不属于这 230 元的项目。',['大席三桌 168','茶水 4','面条三碗 6','大席一桌 56','两份饭 6','灯油 2'],'125','午席付的是整桌价，另有打包两份。',true),[[4,'「晚上三碗面拿去学校。一个门卫，一个唱歌的小姑娘，还有一个司机。」'],[0,'我不记得吃过。'],[4,'「你没吃。放在那儿，面汤都让面吸完了。」']])
+task('bill','table2','算盘 · 谁替谁垫的钱','学校的一张条子盖在婚宴下面。','只有一种费用退过。把收回的空瓶算作退还押金，不再计入。','学校面钱、灯油和茶水不是从婚宴里出的。付钱的签名「沈建平」，送达地为医务室。',()=>dials('学校另买三碗面、茶水、灯油，共十二元。沈师傅另付两个瓶押金，每个两元。学校还回一只瓶，拿回押金。左两档拨最终实付的十位、个位，末档拨未退瓶数。',['十元','一元','欠瓶'],9,[1,4,1],'实付要连没退回的押金算上。'),[[4,'「你看背后。签的不是客人名单，是送饭师傅的回执。人家不肯白拿，给了钱。」'],[0,'爸平时出门只揣二十块。他那晚上回家，喊我帮他从裤兜里掏零钱，一张五块一张一块。'],[0,'那时候他怎么哄我，我都没肯把房门打开。']])
+
+
+
+task('nurse','','灯座下的字条','有两把红伞，哪把是来接人的？','将三个时刻与手里的物件配对，送灯最早，最后才有人吃面。','先送灯，再来伞，最后送饭。送灯的是门房，拿伞的是报幕员。',()=>matrix('灯、伞、面分别在 19:11、19:14、19:21 到。饭比灯晚十分钟。拿伞的人说，她进门时灯已经亮着。',['灯','伞','面'],['19:11','19:14','19:21'],'012','读的是到达顺序，灯先于伞。'),[[4,'校医说：「小孩摔跤那条裤子我一直收着。你猜她哭啥？不是疼，怕剪坏新裤子。」'],[0,'我小时候也有过这么一条。膝盖上缝了两只兔子。']])
+task('ward','nurse','格子柜 · 失物寄存','寄物单被墨水洇开。','从柜子第一层顺着图形走，不跳格。遇到两个相同记号，要往下多看一格。','校服里缝着「燕」。领走裤子的是唐师傅。',()=>gridPath('走过寄物单上这九幅图案。只能上下左右，不重走。<br>伞　花　灯　衣　燕　车　燕　碗　家',['伞','花','灯','燕','花','燕','衣','碗','灯','车','燕','碗','碗','家','伞','家'],4,9,a=>a.map(i=>'伞花灯燕花燕衣碗灯车燕碗碗家伞家'[i]).join('')==='伞花灯衣燕车燕碗家','看燕字后面是否还连着下一个记号。'),[[4,'「唐师傅拿裤子过来，脸涨得红通通，说我闺女好好的，广播里还在报节目。我说你往这床上看一眼嘛。」'],[0,'那广播里的声音又是谁？']])
+task('bed','ward','床尾的折页','校医的时刻和广播里的声音打架了。','别把录音的时间当成事情发生的时间。先找停电这个锚点。','唐燕 19:08 已摔倒。19:10 同学替她读了一句；台上听到的和窗外听到的并非同一个人。',()=>arrange('按先后还原这十分钟。值班簿写着停电前两分钟摔倒，灯在停电后一分钟送到，包好膝盖又用三分钟。',['包扎完成','替班的同学刚开口就断电','报幕员摔下台阶','老葛举灯进医务室','护士在楼梯边扶起孩子，过了一分钟才熄灯'],'24130','摔倒和被人扶起来，差了一分钟。'),[[4,'「替她的那个穿红裙子。两个小丫头说，别告诉老师，我们自己换。」'],[0,'红裙子？我把裙摆在手里捻了一下。这么多年，一上台手就要找块布。']])
+task('bottle','bed','暖水壶 · 三碗面','酒楼送来了三碗面。送到谁手里了？','送到三处，最后才是没有葱的；第一碗没出医务室。','没放葱的是我的。爸只吃了我留在碗底的煎蛋边。唐燕留下了广播室的值班证。',()=>matrix('一碗送门口，一碗留给孩子，一碗送后台。顺序是床边、门口、后台。第二碗加醋，第三碗不放葱，第一碗多放一勺汤。',['门卫','唐燕','独唱的孩子'],['汤多','加醋','无葱'],'102','门口那碗加了醋。'),[[4,'「我印象特深，你拿筷子把鸡蛋白边一圈圈撕下来，给一个穿蓝衣裳的男人留着。说你爸最爱吃这个。」'],[0,'爸吃那圈焦边，是因为我只肯吃中间的黄。']])
+task('voice','bottle','旧话筒 · 同一句话','谁在广播室替班？','广播员说自己的名字时，话筒已经响了。只取同一人的口误和自我更正。','唐燕先录了开头。我替她念了两句，用的还是她递来的稿子。',()=>arrange('找出属于临时替班者的三句话。她站在帘后、手里有稿，后来自己也登台。',['「我膝盖没事。你替我撑两句。」','「我手心全是汗，稿子要破了。」','「下一首由我……由沈禾同学演唱。」','「我从窗台上拿机器下来换电池。」','「我唱完了，稿子搁哪儿？」'],'124','膝盖受伤的那个没有登台。',true),[[0,'我想起来了。那句「请相亲」是我说的。'],[4,'唐燕：「我爸每放一次，我都替你丢一次人。你倒好，忘得干净。」']])
+task('fader','voice','调音台 · 两路串音','一边是礼堂话筒，一边是朝着马路的窗。','三根推子之和为九；窗声比人声高两格，底噪只有人声的三分之一。','窗外有一声短笛，比孩子唱出的最后一音晚两个节拍。',()=>dials('根据试音纸还原三路推子，均为 0 到 6 格。总和 9；底噪的三倍是人声，窗声比人声多 2 格。',['人声','窗声','底噪'],6,[3,5,1],'三个表头都要算上。'),[[4,'唐燕：「电都停了，哪来的录音？你忘了那台大砖头，吃六节一号电池。背一下午书包带都勒红了。」']])
+task('splice','fader','开盘机 · 剪口','那盘磁带后来被剪过。','让每段尾部的环境声，接到下一段开头相同的声音。第一段从试音开始。','唐叔剪给女儿听的是笑话集，把上午的口误和晚上的报幕接在了一起。',()=>mosaic('接好六段带子。每段左边是开头，右边是结尾。',['雨 → 歌','笛 → 拍手','试音 → 口误','拍手 → 空带','歌 → 笛','口误 → 雨'],'250413','嘶嘶的空带在最后。'),[[2,'你放这段干啥子？当时嫌一盘太长，剪得乱七八糟，我自己都接不回去了。'],[0,'唐叔，那婚宴上全桌人笑的，其实是我啊。'],[2,'哎呀。那碗喜面你补我。',1]])
+task('radio','splice','耳机 · 留哪一声','广播室里有三次喇叭声。','只比较相邻声音，不要把每组的空白算进去。星号是最后一个音。','唱完后两拍的一声短笛，和父亲回家时的暗号一样。车里没听见下客的响动。',()=>{let tunes=['★ · · 长','★ · 短','★ 短 · 短','★ · · 短'],selected=-1
+tool('每格一拍，星号是歌尾，点是空拍。试听带上哪一条与窗边的推子记录一致？静音时看轨迹也可。','<div id="tray">'+controls(tunes,j=>{selected=j;[...$('tray').children].forEach((v,i)=>v.classList.toggle('used',i===j));tunes[j].split(' ').forEach((s,k)=>{if(s!=='·')note(s==='★'?330:196,s==='长'?1:.19,.1,k*.39)})})+'</div>',()=>selected===1,'从唱出末音那一刻起数，两拍后是一个短音。','保留声轨')},[[4,'唐燕：「沈禾，你爸来接人从来不喊。喇叭滴一下，就在车把上趴着。我们有时候故意走得慢点，看他能等多久。」'],[0,'我一直记得他没来那几次。她倒帮我记着他来了多少次。']])
+task('issue','','六月合订本','报纸里最早出现这件事是哪一天？','六月一日是星期二。校刊每周四出，晚于截稿线的东西要挪到下一周。','六月十日校刊登了《爸爸的车》。六月三日那期只有节目预告，早已付印。',()=>fields('1999 年 6 月 1 日星期二。周四出刊，前一周周五截稿。照片六月二日送到，赶上最近的一期。填写截稿日和见报日，均只写几号。',['截稿日','出刊日'],[4,10],'本周四那期要在上周交稿。'),[[4,'排字师傅：「小报一张，两面。孩子上了报，家长来要，一人拿七八张。你爸一张也没拿。」']])
+task('type','issue','铅字架 · 镜字','有个问号落在了印版之外。','按右起排铅字，印出来才会从左到右。标点也要逆着排。','第一版标题是「谁的婚车？」。问号后来落在了装订缝里。',()=>mosaic('初校样上有五个字和一个标点。原题「谁的婚车呀？」请从左到右放好反排的字粒。',['婚','谁','？','车','呀','的'],'243051','拿镜子读一遍，问号在哪端？'),[[4,'「问号掉了，铅字会响。那次没响。后来开订书机，才看见纸往里折了一指宽。」']])
+task('press','type','压印台 · 透光','油印小报糊了几格。','找出和缺口形状一样的十字印痕。重叠的地方会抵消。','揭开底页，照片说明原写「车站借景」。剪报只留下了「车站」两个字。',()=>switches('按压纸面排出气泡，连着的四邻一起翻转。','000000000','110101011','对角两块的缺口一样。'),[[4,'「你看这个『借』，右边那一竖是蓝笔补的。那会儿字模少，印坏了就一张张描。」']])
+task('byline','press','边柜 · 谁的署名','校刊上的名字并非全是作者。','收稿、描字、交照片三件事各有其人。找出送照片的人。','交照片的人是三年二班的学生，编者把孩子的想象当作照片说明。',()=>matrix('校刊工作单：唐老师只负责收稿。描字的人手上沾着印油，孩子碰不得。剩下的是送相片的。',['学生','排字员','唐老师'],['收稿','描字','交照片'],'210','分清编者和作者。'),[[4,'「你们老师好像还在学校。反正每周三有堂书法课，白衬衫，十年没换。」'],[0,'他明明有七件。我们拿粉笔点过记号。']])
+task('roll','byline','点名簿 · 还书','登记簿里能找到当年那本作文本。','先排学号，再找对应格。写稿人不是负责交稿的班长。','原稿登记在第三排窗边。借书签上印了一朵小红花，花下只露出一个禾字。',()=>fields('每排从门到窗六人。学号按座位一排排连续编，第一位是 1。交照片的同学在第四排靠门的同学正前方那排，靠窗。稿袋号为学号加上班号 32。',['学号','稿袋号'],[18,50],'前两排坐了十二个人。'),[[4,'「眼熟不？小东西你自己剪的。每回贴错面，抠起来，连底下的字一块儿抠走。」']])
+task('chalk','roll','黑板 · 一句话传三次','班里有句游戏叫传话。','把原话放在最前面。每次只能改动一个地方。','墙报先说「我猜」，改编时删了这两个字。成年人的问号和孩子的肯定句都不算亲眼所见。',()=>arrange('把传话的四步按时间排好。每次只做一件事，先删去猜测，再替换人物，最后换动词。',['沈师傅开车送新娘','我猜爸爸开车送新娘','沈师傅开车接新娘','爸爸开车送新娘'],'1302','人称是在删去「我猜」之后才改的。'),[[0,'我好像听过老师念这句。念到新娘子三个字，全班哄的一声。']])
+task('wall','chalk','墙报 · 六张小画','画纸背面有六句没说完的话。','每句尾字衔接下一句开头。贴回去之后，找出那张多余的画。','第二排的纸条写着「等爸爸来」。页边的洞和家里那本作文簿的订孔一样。',()=>arrange('从门口出发，把回家的路挂回去。用过的画不能重复，最后停在家。',['桥上望船','车到小桥','门前有车','路尽到家','船靠石岸','岸边小路','桥下有鱼'],'210453','画着鱼的那张是隔壁班的。'),[[4,'「有个孩子拿了二等奖，不要奖状，非要把画退给她。」'],[0,'她拿回去干嘛？'],[4,'「说要把画上那张空椅子补个人进去。」']])
+task('essay','wall','书包里 · 谁见过','哪几句话，是可以用亲眼看见来开头的？','区分拍照和坐车、听见和看见。只选有在场记录的句子。','老师让我回家找原稿。沈禾的字，就在扉页背面。',()=>arrange('做一遍当年的小练习。只保留有亲历者可以作证的事。',['新娘站在车前照过相','照片里那辆车开到了酒楼','演出那晚门外有车灯','拿着喜糖的人都是婚车乘客','空椅子一直空到歌唱完'],'024','想想照片边界之外，哪句话就没了根据。',true),[[4,'「这道题我批了三十几年。今天倒要请你给我批一回。」'],[0,'老师，你别把卷子往我手里塞。我手上都是粉笔灰。'],[4,'「你回去问问你爸，那张作文纸背面写了什么。你读完再来批。」']])
+
+
+const folks=[
+[0,22,'陈秀兰','bag','旧站要拆，倒是售票窗的玻璃抢手。个个说要拿回去做相框。','你在我包里摸到一颗糖没有？别吃啊，小禾。得有二十几年了。','你爸那点事讲清楚就成。别给我写「热心群众」，我当年上班拿工资的。'],
+[1,68,'唐大川','tape','这车门修好三回，谁开都响。你爸一来，它又不响了。','我姑娘出嫁那天，台上放的就这卷。有啥子好笑的？还不是你们两个先笑。','把那段口误给我拷一份短的。下回吃饭我保证不放，行了吧？'],
+[7,57,'沈建平','fridge','吃细的还是宽的？我两种都下了。','别光看冰箱贴，那抽屉里还有你的奖状。从小到大，按年份放的。','面不够？锅里还有。那个奖状也给你拿回去吧。'],
+[8,36,'马小满','tide','我以前赶船，每次走到槐树底下才敢看表。差得远呢，就走。差一点儿，急死人。','我爸那天等我。你也等你爸。我后来才想明白，谁也没占着便宜。','我爸还在戏院门口听人吊嗓子。你跟他讲，我这回不加班。'],
+[8,76,'周长庚','hole','我没退休，我是把船交给人开了。你看，这根篙还认我。','票给我摸摸。小满那丫头，剪个洞还要比着尺子来。','原来你是查那回误船。那晚有个爹，一路给闺女撑伞，自己肩膀全湿了。'],
+[9,70,'任桂芳','mask','你往后坐点。第一排腰酸，第二排看人家后脑勺，第三排正合适。','这几张脸是老马补的。补过一次，他就进后台听一回，不收钱。','想听最后一折啊？周三再来，我给你拿个坐垫。'],
+[10,42,'刘凤枝','sew','量裤腿要脱鞋。你穿双厚底的来，裤子做好，换了鞋准拖地。','这针脚啊，学的时候我妈只教半截。说回去那半截，得靠自己记得回来。','你妈给你订过一条裙子，多留了三寸边。你第二年就不肯穿红了。'],
+[11,70,'罗庆和','carp','门口桌子别坐，有风。吃面？我给你撇了油。','我姓罗，跟那俩老沈没亲戚。要都记亲戚账，我这馆子早黄了。','你爸后来结清那笔钱，特地问我，煎蛋怎么煎，边上才有一圈焦的。'],
+[5,33,'邱玉蓉','film','照一寸还是两寸？你别别扭扭的，身份证照也能笑。','你把照片拿倒了。哎，我也常拿倒，脑子里还装着当年的底片呢。','当年洗那张我没收钱。你要过意不去，哪天带老沈过来，照张父女的。'],
+[6,64,'葛云生','chest','少一把钥匙也不是丢了。学生借了没还，毕了业又寄回来。','那箱子潮，纸粘一块儿了。你慢些翻，别扯烂。','灯是我借的，罚的是他。我想去站里说，他冲我摆手，说别把娃儿的事吵大。'],
+[12,36,'童岚','ward','你一来我就认出了。打针不哭，揭胶布哭得整层楼听得见。','校服小名一代传一代，别只看领子。缝裤腿里的才算数。','小燕现在还来看我。每回一来就说，老师，剪刀你收好啊。'],
+[13,31,'唐燕','splice','你上次见我，还借走我一只发卡。算上利息得还我俩。','我爸是不是又拿结婚放录音那事逗你？他自己乐得坐不住，酒全洒我裙子上了。','笑话你也听过了，今天算你还了一只。还有一只，下次来再说。'],
+[14,68,'曹金石','type','以前带徒弟，先教他认空格。字出了错能看见，空出错了一行跟着歪。','问号最容易丢。不是写的人弄丢，就是看的人懒得看。','你交来的更正我看了。小禾，你的名字要不要也印大一点？'],
+[15,23,'梁启文','roll','别喊老师了，听得我条件反射地想站起来。坐，坐嘛。','三年级的座位要调，我拿粉笔画一遍，第二天谁都记得，除了我。','这次作文不给分。你写完拿回去，记得给你爸看。'],
+[9,49,'马长福','seats','票，票在这儿。等会儿，这是买菜的。嗨，你也不是查票的呀。','我姑娘小时候唱戏，非让我坐走道边。她一扭头就看得见。','她说我那晚睡着啦？我闭眼睛是听胡琴。真的，你笑啥。'],
+[2,44,'彭素琴','keys','琴还在，当年凳子倒叫谁抱走了。如今小孩踩着本字典坐上去。','我记得你忘了一句。不要紧，那晚上我也弹错一个音呢。','你爸隔天来借过谱。说他得学会，好知道下回该在哪儿鼓掌。']]
+const walkers=[[0,0],[1,4],[2,8],[3,10],[4,8],[5,15],[6,9],[7,0],[8,11],[9,11],[10,14],[11,5]]
+const keyNames=['看地图的旅客','提箱旅客','扛米工','织毛衣的阿婆','钓鱼人','值日生','吹笛人','撑伞人','跑堂','帮厨','送报人','卖花人']
+function cast(){
+let el=$('people');el.innerHTML=''
+folks.forEach(([s,u,name],i)=>{
+if(scene!==s)return
+let h=[.96,1.03,1.04,.99,1,.98,.93,1.06,.99,1,1,1,1,1.05,.99,.99][i]
+el.insertAdjacentHTML('beforeend','<button class="npc" style="left:'+u+'%;height:'+h*49+'%" onclick="meet('+i+')" aria-label="和'+name+'说话"><i style="background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%;transform:scaleX('+(u>50?-1:1)+')"></i><span>'+name+'</span></button>')})
+walkers.forEach(([i,s])=>{if(s!==scene)return
+el.insertAdjacentHTML('beforeend','<div aria-label="'+keyNames[i]+'" class="extra" style="height:'+(i===5?36:42)+'%;animation-duration:'+(i%4*3+18)+'s;animation-delay:-'+[4,9,12,5,2,7,8,13,3,11,6,10][i]+'s"><i style="background-position:'+i%4*100/3+'% '+Math.floor(i/4)*50+'%"></i></div>')})
+}
+function meet(i){if(dialogue.length||box.open)return;stop();let [,u,name,k,b,c,d]=folks[i];dest=u>50?u-11:u+11;action=()=>{let latest=data.supper||[data.log,data.radio,data.supper,data.opera,data.opera,data.opera,data.bill,data.bill,data.bill,data.radio,data.radio,data.radio,data.essay,data.essay,data.opera,data.mic][i],talk=latest?d:data[k]?c:b
+errandsFor(i,talk)}}
+names.push(...folks.map(f=>f[2]))
+function portrait(i){return '<div class="face village"><i style="background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%"></i></div>'}
+function around(){look();$('people').classList.add('looking');setTimeout(()=>$('people').classList.remove('looking'),3200)}
+function extendedPhase(){return (scene>=8?arcs[Math.floor((scene-8)/2)][0]:phase())+'　·　'+rooms[scene]}
+function destination(){let unfinished=arcs.filter(a=>!data[a[2]]);if(!data.phone)return pop('校样上的问号','<p>当年换班的人还没说话。老调度室的电话旁有本通讯录。</p><button onclick=\"go(4)\">回调度室</button>');if(unfinished.length){pop('还有没说完的话','<p>我把笔搁下。稿子一旦送去印，就有人拿它当真的了。</p>'+unfinished.map((a,i)=>'<p>◇ '+a[0]+'　'+a[3]+'</p>').join('')+'<button onclick="places()">翻看去处</button>');return}
+exhibit()}
+
+const errands=[
+['两只左鞋',[[3,'我有回从码头拎了两只左脚的凉鞋回家。还有一只右脚的，叫我扔哪儿去了？','你怎么发现是两只左脚？','我爸拿鞋底给我扇风。两把扇子朝一面弯，他笑得坐地上去了。','我看你后来穿布鞋了。','布鞋不磨脚，可它贵呀。我上个月过河，在渡船底舱瞧见个木楦头，颜色很像我的鞋。','渡船底舱里有一只楦头，找撑船的人问问。'],
+[4,'哎呀，那鞋是我捡的。鞋上有个铜扣，扣背后刻了个任。','小满姓马啊。','所以我没给她。你问问戏院门口扎头发的那个，拿扇子的。','你拿它修船了？','我拿它垫过门，后来让戏院领班拿走了。说是她同屋的。','扣子刻着任。戏院拿扇子的那位认识马小满。'],
+[5,'小满是我同屋。我那只左脚也给她提走了。我俩脚一个码，咱说还找什么，换着穿嘛。','鞋留到现在了？','去年清柜子，做了两双小虎头鞋，拿凉鞋皮当底。我俩都要当外婆了。','我给你俩拍张照吧。','把她喊来！你先捎一双去。那双绣船的是她的。','包里有两双虎头鞋，船归小满，鼓归桂芳。'],
+[3,'哟，她还记得这事。哪双是我的？','把绣小船的递给她','这么小。你看，铜扣她还给缝上了。','把绣鼓的递给她','这只她留着吧，她总说以后孙子要去戏院坐头排。','小满把虎头鞋挂在售票窗，等人来领。']],'开幕那天，小满和桂芳一人抱着一个娃，四只虎头鞋，这回左右没穿反。'],
+['一张没洗的合照',[[8,'有卷底片搁了二十几年。人家只洗了喜照，最后一格穷得连个相纸钱都没了。','拍了什么？','一桌人，桌上没菜。最边上有个人拿剪刀，另一个系围裙。','谁没来领？','那两口子。男的说出钱，女的说回去再商量。到现在没商量好。她做衣裳，他做菜。','没摆菜的席面上，一个拿剪刀，一个系围裙。'],
+[6,'别洗，哎，等等。你看看他那时候有几根头发？','要放大看吗？','算啦！他那天没穿好衣裳，围裙上一个大油印。你先探探他的口气。','你嫌他不好看？','我嫌自己不争气。好容易坐下一回，还捏着把剪刀。去问老罗吧。','刘奶奶想知道老罗愿不愿意洗这张。'],
+[7,'那张啊，她以为我不知道，剪刀攥手里是怕有人坐她腿上闹洞房。我们没办过酒，蹭别人的。','还补办吗？','不补了。你替我跟玉蓉说，洗两张小的。我俩证件袋一边放一张。','我给你订个大相框。','别，挂起来天天见。洗两张寸照大小的就行，出门好带。','照相馆留两张小的，一人一张。'],
+[8,'老板开口了？洗多大？','两张小的，装证件袋','我给他多印一张。那天我也在，最角上那只比兔耳朵的手就是我的。','还是挂墙上吧','你可别给人家做主。老罗的证件包只能装得下小的。','双喜照相馆多晒了两张小照片。']],'老罗拿着洗好的照片来问，能不能把他围裙上那点油印也印到展板上。'],
+['那只发卡',[[11,'喂，你拿走我发卡那回，记不记得你是拿来干嘛的？','固定领花？','领花是夹子，直接夹的。你去了琴房，回来时两只手脏得跟煤球似的。','我记得是修东西。','琴房那个盖布的扣子坏了，你说拿回家找你爸修。先问问彭老师。','发卡最后出现在琴房。'],
+[15,'琴脚底下抠出来的。你爸说车上的螺丝多，给我拿一颗来，结果拿了个修车的来。','修车的会修琴？','他看了半天，问琴后头哪里加水。那天我们差点打起来。','那就是唐叔了。','小唐啊。他随手往帽子上一夹，夹成朵花。','后来，车棚里有人把发卡夹在帽子上。'],
+[1,'我就说那是我闺女的。她妈非说我给别个买的。','帽子还在吗？','你看看内衬，红色这个是她的。左边那朵蓝花是你小时候丢的。','闹别扭了？','没，回家我也给她买了一只。你拿红的回去。','红花给唐燕，蓝花留给我。'],
+[11,'我等了二十几年，利息呢？','还红花，蓝花也送她','你傻呀。别过来，我给你把蓝的戴上。好了，还跟当年一模一样。','先递蓝花','这个是你的，你还想赖账啊？','一对发卡，各归各的主人。']],'唐燕帮我夹好了蓝发卡，自己戴了红的。唐叔说你俩往这边站，我给拍一张。'],
+['一支红铅笔',[[13,'你的大作那年是我递的。怕有错字，我拿了支红笔借给厂里的师傅。','还要讨回来呀？','人家说还了，我那会儿死活说没还。前几天找到了，在孩子的作文本里。','是不是这支？','别动，它削得太短，拿纸卷了一节把儿。替我给排字的老曹赔声不是。','把那支纸卷把儿的红铅笔带去印刷所。'],
+[12,'铅笔的事我早忘了。纸上是不是有个小人？','你画的？','我哪会画人。是车站那位票大姐，她爱把票根画成连环画。','我给你找副眼镜。','不用，得把纸展平了看。去找客运站收票的陈大姐。','铅笔外面卷着一张车票。陈姨可能知道上面画的谁。'],
+[0,'我拿你爸练的。你看，这一头是出车，另一头是回家。笔在手里一转，他就到家了。','我能带回去吗？','揣好了，别弄皱。你爸笑话我，说谁下班还有劲跑得这么快。','他知道自己被画成这样？','当然，他还给我提意见，说跑回家手里得提点东西。我添了两根葱。','票根上的人跑着回家，手里提了两根葱。'],
+[2,'你陈姨给我画的？手上拿的什么？','两根葱','她这人，细得很。每回我都说她找错钱，她就说，剩的一毛钱我替你买葱啦。','两支笔','我哪能一手写两支笔。你再看看。','我把那支铅笔搁在了饭桌上。']],'爸把纸条一卷，夹在筷子中间转给孩子们看。小人跑得可快了。']]
+function errandStep(j){return errands[j][1].findIndex((a,z)=>!data['post'+j+z])}
+function postBook(){
+pop('捎个口信 · 可选',errands.map(([t,parts,last],j)=>{let z=errandStep(j);return '<div class="arc"><b>'+t+'</b><p>'+(z===-1?'已办妥。':!data[arcs[j][2]]?'等「'+arcs[j][0]+'」查过再来。':z===0?folks[parts[0][0]][2]+'有件事想托你帮忙。':parts[z-1][6])+'</p></div>'}).join('')+'<button onclick="places()">查看去处</button>')}
+function errandsFor(i,talk){
+let j=errands.findIndex(([,parts],n)=>data[arcs[n][2]]&&parts[errandStep(n)]?.[0]===i)
+if(j<0)return say([[6+i,talk]],()=>{mark('friend'+i);render()})
+let [title,parts]=errands[j],z=errandStep(j),[,q,a,yes,b,no,entry]=parts[z]
+const reply=(n)=>{let valid=z!==3||n===0
+say([[6+i,n?no:yes]],()=>{if(valid){let k='post'+j+z;facts[k]=entry;mark(k)}render()})}
+say([[6+i,q]],null,[[a,()=>reply(0)],[b,()=>reply(1)],['回头再聊',render]])
+}
+errands.forEach(([,parts],j)=>parts.forEach((p,z)=>facts['post'+j+z]=p[6]))
+function epilogue(){return errands.filter((a,i)=>errandStep(i)<0).map(a=>'<p>'+a[2]+'</p>').join('')}
+</script></html>
